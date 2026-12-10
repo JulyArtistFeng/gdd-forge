@@ -1,0 +1,36 @@
+{
+  "id": "event.region.sample",
+  "region_id": "region.sample",
+  "phase": "READY",
+  "timer_basis": "active_exploration_minutes",
+  "active_minutes": 5,
+  "cooldown_minutes": 20,
+  "resolution_boss_id": "boss.region.final",
+  "resolved_on_boss_defeat": true,
+  "pause_during": [
+    "menu",
+    "dialogue_lock",
+    "cutscene",
+    "loading",
+    "turn_based_battle",
+    "scripted_control_lock",
+    "offline"
+  ],
+  "spawn_exclusion_tags": [
+    "safe_zone",
+    "boss_arena",
+    "quest_anchor",
+    "mandatory_corridor",
+    "extraction_point"
+  ],
+  "save_fields": [
+    "phase",
+    "remaining_active_seconds",
+    "remaining_cooldown_seconds",
+    "cycle_index",
+    "seed",
+    "active_cells",
+    "warning_cells",
+    "resolution_flag"
+  ]
+}
