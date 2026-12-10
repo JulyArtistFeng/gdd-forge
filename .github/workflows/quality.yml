@@ -24,3 +24,7 @@ jobs:
         run: python scripts/narrative_audit.py --input examples/narrative/narrative-qa.sample.json
       - name: Audit adaptive music example
         run: python scripts/adaptive_music_audit.py --input examples/audio/adaptive-music.sample.json
+      - name: Audit technology profile example
+        run: python scripts/project_profile_audit.py --kind technology --input examples/technology/technology-profile.sample.json
+      - name: Audit scope baseline example
+        run: python scripts/project_profile_audit.py --kind scope --input examples/scope/scope-baseline.sample.json

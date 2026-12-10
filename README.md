@@ -1,13 +1,13 @@
-# GDD Forge v5.5.0 — Evidence-Driven Game Design & Production QA
+# GDD Forge v5.6.0 — Evidence-Driven Game Design & Production QA
 
 GDD Forge turns game-design intent into traceable design documents, content specifications, schemas, audits and production handoffs. It is a **design/documentation/QA Skill**, not a game implementation agent.
 
 - Repository: https://github.com/JulyArtistFeng/gdd-forge
 - Skill entry: `SKILL.md`
 - License: MIT
-- Release branch: `release/v5.5.0`
+- Release branch: `release/v5.6.0`
 
-## What's new in v5.5.0
+## What's new in v5.6.0
 
 - Enemy taxonomy and combat-AI identity: separate species, ontology, social status, player relationship and encounter role; define readable AI state policies and tactical signatures.
 - Mechanic-driven Boss hunts: Bosses are not restricted to beasts; add phase/mechanic/clue/counterplay dossiers and a persistent hunt-knowledge progression.
@@ -19,10 +19,16 @@ GDD Forge turns game-design intent into traceable design documents, content spec
 - Regional recovery integration: final-Boss victory propagates to disaster state, hazards, timers, NPCs, quests, routes, save data and world presentation.
 - Added content-coverage and narrative audit scripts, JSON schemas, templates, examples, unit tests and a GitHub Actions quality workflow.
 - Adaptive Music System separates Boss intro/combat/phase/victory music from regional-mythic discovery/reveal/encounter music, with priority arbitration, deferred cues, save/load, accessibility and PC/mobile budgets.
-- PStack-inspired engineering verification requires real runtime evidence, deterministic checks and small verifiable implementation units.
+- PStack distilled beyond Prove It Works: 24 engineering principles, task/playbook routing, architecture-first design, selective parallelism, adversarial review, TDD where practical, skill evaluation, context control and evidence-based delivery.
+- Technology-neutral core with optional engine/platform adapters and an explicit user-approved project technology profile.
+- Scope & AI Deliverability Management: project-specific content budgets, reuse-before-add, dependency/test-surface analysis, P0–P3 priorities, phase gates and auditable scope changes.
+- Technology-profile and scope-baseline schemas, starter examples, audits and unit tests.
 - Research ledger snapshots candidate repositories and license boundaries; no third-party code, game assets, maps, stories, dialogue or music are bundled.
 
 ## Core capabilities
+
+- Technology-neutral design core, optional technology adapters and project technology-profile audits.
+- Project scope baselines, content budgets, reuse/merge/defer decisions and AI deliverability reviews.
 
 - Adaptive documentation profiles: concept, prototype, vertical slice and production.
 - System design, balance hypotheses, economy sources/sinks, progression and encounter modelling.
@@ -34,7 +40,7 @@ GDD Forge turns game-design intent into traceable design documents, content spec
 - Regional disaster lifecycle and permanent Boss-based resolution.
 - Bilingual localization, source governance, GitHub research and evidence-level QA.
 - Adaptive music for Bosses, regional-mythic companions and world events.
-- Evidence-based handoff from GDD to Godot implementation; structural checks remain separate from runtime and device proof.
+- Evidence-based handoff from GDD to the user's selected implementation stack; structural checks remain separate from runtime and device proof.
 
 ## Repository layout
 
@@ -57,6 +63,9 @@ gdd-forge/
 │   ├── 52-open-source-reference-distillation.md
 │   ├── 53-adaptive-music-and-audio-state-machine.md
 │   ├── 54-pstack-engineering-verification-distillation.md
+│   ├── 55-pstack-task-routing-and-agent-workflows.md
+│   ├── 56-technology-neutral-project-architecture.md
+│   ├── 57-scope-and-ai-deliverability-management.md
 │   ├── schemas/
 │   └── templates/
 ├── scripts/
@@ -64,12 +73,15 @@ gdd-forge/
 │   ├── content_coverage_audit.py
 │   ├── narrative_audit.py
 │   ├── adaptive_music_audit.py
+│   ├── project_profile_audit.py
 │   └── tests/
 ├── examples/
 │   ├── presentation/
 │   ├── coverage/
 │   ├── narrative/
-│   └── audio/
+│   ├── audio/
+│   ├── technology/
+│   └── scope/
 └── .github/workflows/quality.yml
 ```
 
@@ -86,13 +98,15 @@ python scripts/presentation_audit.py --input examples/presentation/lingyou-prese
 python scripts/content_coverage_audit.py --input examples/coverage/coverage.sample.json
 python scripts/narrative_audit.py --input examples/narrative/narrative-qa.sample.json
 python scripts/adaptive_music_audit.py --input examples/audio/adaptive-music.sample.json
+python scripts/project_profile_audit.py --kind technology --input examples/technology/technology-profile.sample.json
+python scripts/project_profile_audit.py --kind scope --input examples/scope/scope-baseline.sample.json
 ```
 
 ## Reference projects and license policy
 
-The current research snapshot is in `references/52-open-source-reference-distillation.md`. It includes Dialogic, Ink, Godot Dialogue Manager, Yarn Spinner, Inky, MengTo/Skills, Boss Fight Atlas, selected Pokémon decompilation projects and PStack. PStack is an engineering workflow reference, not a game-design authority; its Prove It Works principle is adapted in reference 54.
+The current research snapshot is in `references/52-open-source-reference-distillation.md`. It includes Dialogic, Ink, Godot Dialogue Manager, Yarn Spinner, Inky, MengTo/Skills, Boss Fight Atlas, selected Pokémon decompilation projects and PStack. PStack is an engineering workflow reference, not a game-design authority. GDD Forge distills its principles and task-routing patterns into references 54–55 without copying harness-specific commands or model settings.
 
-Stars are only a discovery signal. Check current license, maintenance, engine compatibility and integration cost before adopting a dependency. Projects without an explicit license, including the referenced decompilation repositories in the snapshot, are study-only. Do not copy code, assets, ROM resources, maps, characters, stories, dialogue, music or proprietary data.
+Stars are only a discovery signal. Check current license, maintenance, compatibility with the user's selected stack and integration cost before adopting a dependency. Projects without an explicit license, including the referenced decompilation repositories in the snapshot, are study-only. Do not copy code, assets, ROM resources, maps, characters, stories, dialogue, music or proprietary data.
 
 ## Evidence levels and limitations
 
@@ -103,6 +117,6 @@ Automated audits verify structure, required fields, references and selected inva
 - that a plot is emotionally effective or coherent to players;
 - that English is native-quality;
 - that adaptive music creates the intended emotion or transitions sound natural;
-- that PC/mobile performance is acceptable.
+- that performance and usability are acceptable on every declared target platform;
 
 Those claims require appropriate human review, paper simulation, playtesting, localization review and in-engine device testing. Every delivery must distinguish what is complete, proposed, unverified, blocked and out of scope.
