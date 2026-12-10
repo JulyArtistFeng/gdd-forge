@@ -1,0 +1,26 @@
+name: quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python
+        run: python -m compileall -q scripts
+      - name: Unit tests
+        run: python -m unittest discover -s scripts/tests -v
+      - name: Audit presentation example
+        run: python scripts/presentation_audit.py --input examples/presentation/lingyou-presentation.sample.json
+      - name: Audit content coverage example
+        run: python scripts/content_coverage_audit.py --input examples/coverage/coverage.sample.json
+      - name: Audit narrative example
+        run: python scripts/narrative_audit.py --input examples/narrative/narrative-qa.sample.json
+      - name: Audit adaptive music example
+        run: python scripts/adaptive_music_audit.py --input examples/audio/adaptive-music.sample.json

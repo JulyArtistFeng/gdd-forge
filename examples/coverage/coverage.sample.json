@@ -1,0 +1,45 @@
+{
+  "regions": [
+    {"region_id": "region.river", "final_boss_id": "boss.river.guardian",
+     "regional_mythic_pet_ids": ["pet.river.mythic"], "regional_event_id": "event.river.storm"},
+    {"region_id": "region.cinder", "final_boss_id": "boss.cinder.lord",
+     "regional_mythic_pet_ids": ["pet.cinder.mythic"], "regional_event_id": "event.cinder.ember"}
+  ],
+  "bosses": [
+    {"boss_id": "boss.river.guardian", "origin_type": "spirit_beast", "encounter_role": "regional_final",
+     "mechanic_profile_id": "mechanic.tidal-seal", "telegraph_profile_id": "telegraph.tidal-ring",
+     "counterplay_profile_id": "counter.break-three-seals"},
+    {"boss_id": "boss.cinder.lord", "origin_type": "cultivator", "encounter_role": "regional_final",
+     "mechanic_profile_id": "mechanic.heat-debt", "telegraph_profile_id": "telegraph.heat-mark",
+     "counterplay_profile_id": "counter.vent-heat"},
+    {"boss_id": "boss.realm.wraith", "origin_type": "spirit", "encounter_role": "secret_realm",
+     "mechanic_profile_id": "mechanic.echo-step", "telegraph_profile_id": "telegraph.echo-copy",
+     "counterplay_profile_id": "counter.anchor-echo"}
+  ],
+  "regional_mythic_pets": [
+    {"pet_id": "pet.river.mythic", "identity_class": "regional_mythic", "mutation_state": "baseline",
+     "exclusive_region_id": "region.river", "visual_profile_id": "visual.river-mythic",
+     "growth_profile_id": "growth.river-mythic", "signature_skill_id": "skill.river-mythic"},
+    {"pet_id": "pet.cinder.mythic", "identity_class": "regional_mythic", "mutation_state": "mutated",
+     "mutation_profile_id": "mutation.ember-crown", "exclusive_region_id": "region.cinder",
+     "visual_profile_id": "visual.cinder-mythic", "growth_profile_id": "growth.cinder-mythic",
+     "signature_skill_id": "skill.cinder-mythic"}
+  ],
+  "secret_realms": [
+    {"realm_id": "secret_realm.ashen-vault", "boss_id": "boss.realm.wraith",
+     "boss_encounter_guaranteed": false}
+  ],
+  "immortal_estates": [
+    {"estate_id": "estate.silent-bell", "guardian_boss_ids": []}
+  ],
+  "world_events": [
+    {"event_id": "event.river.storm", "region_id": "region.river",
+     "resolution_boss_id": "boss.river.guardian", "resolved_on_boss_defeat": true,
+     "timer_basis": "active_exploration_minutes", "pause_during": ["menu", "battle", "dialogue", "cutscene"],
+     "active_minutes": 8, "cooldown_minutes": 32},
+    {"event_id": "event.cinder.ember", "region_id": "region.cinder",
+     "resolution_boss_id": "boss.cinder.lord", "resolved_on_boss_defeat": true,
+     "timer_basis": "active_exploration_minutes", "pause_during": ["menu", "battle", "dialogue", "cutscene"],
+     "active_minutes": 6, "cooldown_minutes": 40}
+  ]
+}

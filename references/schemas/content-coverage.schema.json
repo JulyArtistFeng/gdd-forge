@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GDD Forge Content Coverage Manifest",
+  "type": "object",
+  "required": ["regions", "bosses", "regional_mythic_pets", "secret_realms"],
+  "properties": {
+    "regions": {"type":"array","items":{"type":"object","required":["region_id","final_boss_id","regional_mythic_pet_ids"],"properties":{
+      "region_id":{"type":"string","minLength":1},"final_boss_id":{"type":"string","minLength":1},
+      "regional_mythic_pet_ids":{"type":"array","minItems":1,"items":{"type":"string"}},
+      "regional_event_id":{"type":"string"}
+    }}},
+    "bosses":{"type":"array","items":{"type":"object","required":["boss_id","origin_type","encounter_role","mechanic_profile_id","telegraph_profile_id","counterplay_profile_id"],"properties":{
+      "boss_id":{"type":"string","minLength":1},
+      "origin_type":{"enum":["beast","spirit_beast","cultivator","npc","construct","puppet","artifact","formation","spirit","undead","environmental","disaster_core","summoned_entity","hybrid","other"]},
+      "encounter_role":{"type":"string"},"mechanic_profile_id":{"type":"string"},
+      "telegraph_profile_id":{"type":"string"},"counterplay_profile_id":{"type":"string"}
+    }}},
+    "regional_mythic_pets":{"type":"array","items":{"type":"object","required":["pet_id","identity_class","mutation_state","exclusive_region_id","visual_profile_id","growth_profile_id","signature_skill_id"],"properties":{
+      "pet_id":{"type":"string"},"identity_class":{"const":"regional_mythic"},
+      "mutation_state":{"enum":["baseline","mutated"]},"mutation_profile_id":{"type":"string"},
+      "exclusive_region_id":{"type":"string"},"visual_profile_id":{"type":"string"},
+      "growth_profile_id":{"type":"string"},"signature_skill_id":{"type":"string"}
+    }}},
+    "secret_realms":{"type":"array","items":{"type":"object","required":["realm_id","boss_id","boss_encounter_guaranteed"],"properties":{
+      "realm_id":{"type":"string"},"boss_id":{"type":"string"},"boss_encounter_guaranteed":{"type":"boolean"}
+    }}},
+    "immortal_estates":{"type":"array","items":{"type":"object","required":["estate_id"],"properties":{
+      "estate_id":{"type":"string"},"guardian_boss_ids":{"type":"array","items":{"type":"string"}}
+    }}},
+    "world_events":{"type":"array","items":{"type":"object","required":["event_id","region_id","resolution_boss_id","resolved_on_boss_defeat","timer_basis","pause_during","active_minutes","cooldown_minutes"],"properties":{
+      "event_id":{"type":"string"},"region_id":{"type":"string"},"resolution_boss_id":{"type":"string"},
+      "resolved_on_boss_defeat":{"const":true},
+      "timer_basis":{"enum":["active_exploration_minutes","simulation_world_minutes","wall_clock_minutes"]},
+      "pause_during":{"type":"array","items":{"type":"string"}},
+      "active_minutes":{"type":"number","exclusiveMinimum":0},
+      "cooldown_minutes":{"type":"number","exclusiveMinimum":0}
+    }}}
+  },
+  "additionalProperties": true
+}

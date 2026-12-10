@@ -1,0 +1,203 @@
+{
+  "music_profiles": [
+    {
+      "music_profile_id": "music.boss.intro",
+      "event_type": "boss_intro",
+      "cue_id": "cue.boss.intro",
+      "priority_tier": "boss_intro",
+      "loop_policy": "one_shot",
+      "transition_profile_id": "transition.boss-intro",
+      "asset_rights": "original"
+    },
+    {
+      "music_profile_id": "music.boss.combat",
+      "event_type": "boss_combat",
+      "cue_id": "cue.boss.combat",
+      "priority_tier": "boss_combat",
+      "loop_policy": "seamless_loop_at_bar",
+      "transition_profile_id": "transition.boss-combat",
+      "asset_rights": "original"
+    },
+    {
+      "music_profile_id": "music.boss.phase",
+      "event_type": "boss_phase",
+      "cue_id": "cue.boss.phase",
+      "priority_tier": "boss_combat",
+      "loop_policy": "phase_layer",
+      "transition_profile_id": "transition.phase",
+      "asset_rights": "original"
+    },
+    {
+      "music_profile_id": "music.boss.victory",
+      "event_type": "boss_victory",
+      "cue_id": "cue.boss.victory",
+      "priority_tier": "boss_intro",
+      "loop_policy": "one_shot",
+      "transition_profile_id": "transition.victory",
+      "asset_rights": "original"
+    },
+    {
+      "music_profile_id": "music.pet.discovery",
+      "event_type": "mythic_discovery",
+      "cue_id": "cue.pet.discovery",
+      "priority_tier": "mythic_discovery",
+      "loop_policy": "one_shot",
+      "transition_profile_id": "transition.discovery",
+      "asset_rights": "original"
+    },
+    {
+      "music_profile_id": "music.pet.reveal",
+      "event_type": "mythic_reveal",
+      "cue_id": "cue.pet.reveal",
+      "priority_tier": "mythic_reveal",
+      "loop_policy": "seamless_loop_at_bar",
+      "transition_profile_id": "transition.reveal",
+      "asset_rights": "original"
+    },
+    {
+      "music_profile_id": "music.pet.encounter",
+      "event_type": "mythic_encounter",
+      "cue_id": "cue.pet.encounter",
+      "priority_tier": "mythic_reveal",
+      "loop_policy": "seamless_loop_at_bar",
+      "transition_profile_id": "transition.encounter",
+      "asset_rights": "original"
+    },
+    {
+      "music_profile_id": "music.exploration",
+      "event_type": "exploration",
+      "cue_id": "cue.region.exploration",
+      "priority_tier": "exploration",
+      "loop_policy": "seamless_loop_at_bar",
+      "transition_profile_id": "transition.exploration",
+      "asset_rights": "original"
+    }
+  ],
+  "bosses": [
+    {
+      "boss_id": "boss.region.final",
+      "phase_count": 3,
+      "music_profile_ids": {
+        "intro": "music.boss.intro",
+        "combat": "music.boss.combat",
+        "phase": "music.boss.phase",
+        "victory": "music.boss.victory"
+      }
+    }
+  ],
+  "regional_mythic_companions": [
+    {
+      "pet_id": "pet.region.mythic",
+      "music_profile_ids": {
+        "discovery": "music.pet.discovery",
+        "reveal": "music.pet.reveal",
+        "encounter": "music.pet.encounter"
+      }
+    }
+  ],
+  "priority_order": [
+    "critical_cutscene",
+    "boss_combat",
+    "boss_intro",
+    "mythic_reveal",
+    "mythic_discovery",
+    "ordinary_battle",
+    "regional_event",
+    "exploration"
+  ],
+  "overlap_policy": {
+    "boss_combat_over_mythic_discovery": true,
+    "lower_priority_action": "defer",
+    "revalidate_before_resume": true
+  },
+  "transitions": [
+    {
+      "from_state": "EXPLORATION",
+      "to_state": "BOSS_INTRO",
+      "transition_profile_id": "transition.boss-intro",
+      "sync_mode": "bar",
+      "crossfade_seconds": 1.5
+    },
+    {
+      "from_state": "BOSS_INTRO",
+      "to_state": "BOSS_COMBAT",
+      "transition_profile_id": "transition.boss-combat",
+      "sync_mode": "bar",
+      "crossfade_seconds": 1
+    },
+    {
+      "from_state": "BOSS_COMBAT",
+      "to_state": "BOSS_PHASE_2",
+      "transition_profile_id": "transition.phase",
+      "sync_mode": "phrase",
+      "crossfade_seconds": 1
+    },
+    {
+      "from_state": "BOSS_COMBAT",
+      "to_state": "BOSS_VICTORY",
+      "transition_profile_id": "transition.victory",
+      "sync_mode": "bar",
+      "crossfade_seconds": 1.5
+    },
+    {
+      "from_state": "BOSS_VICTORY",
+      "to_state": "EXPLORATION",
+      "transition_profile_id": "transition.exploration",
+      "sync_mode": "bar",
+      "crossfade_seconds": 2
+    },
+    {
+      "from_state": "EXPLORATION",
+      "to_state": "MYTHIC_DISCOVERY",
+      "transition_profile_id": "transition.discovery",
+      "sync_mode": "instant_stinger",
+      "crossfade_seconds": 0
+    },
+    {
+      "from_state": "MYTHIC_DISCOVERY",
+      "to_state": "MYTHIC_REVEAL",
+      "transition_profile_id": "transition.reveal",
+      "sync_mode": "bar",
+      "crossfade_seconds": 1.2
+    },
+    {
+      "from_state": "MYTHIC_REVEAL",
+      "to_state": "MYTHIC_ENCOUNTER",
+      "transition_profile_id": "transition.encounter",
+      "sync_mode": "phrase",
+      "crossfade_seconds": 1.2
+    }
+  ],
+  "restore_rules": [
+    {
+      "event_type": "boss_victory",
+      "restore_target": "music.exploration",
+      "revalidate_world_state": true
+    },
+    {
+      "event_type": "mythic_capture",
+      "restore_target": "music.exploration",
+      "revalidate_world_state": true
+    }
+  ],
+  "accessibility": {
+    "separate_music_bus": true,
+    "music_volume_control": true,
+    "reduce_dynamic_intensity": true,
+    "mono_compatibility": true
+  },
+  "platform_budgets": {
+    "pc": {
+      "max_concurrent_layers": 6,
+      "max_loaded_music_mb": 160,
+      "budget_status": "proposed",
+      "device_notes": "[PH] replace after target-PC measurement"
+    },
+    "mobile": {
+      "max_concurrent_layers": 3,
+      "max_loaded_music_mb": 48,
+      "budget_status": "proposed",
+      "device_notes": "[PH] replace after representative-device measurement"
+    }
+  }
+}
