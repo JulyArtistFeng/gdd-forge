@@ -1,0 +1,14 @@
+{
+  "traversal_mode": "FOOT",
+  "equipped_mount_pet_uid": null,
+  "transport_artifact_id": null,
+  "equipped_active_artifact_ids": [],
+  "equipped_passive_artifact_ids": [],
+  "display_rules_ref": "presentation.equipment.default",
+  "aura_source_policy": {
+    "artifact": "item_grade",
+    "pet": "pet_realm"
+  },
+  "field_visible": true,
+  "battle_visible": true
+}
