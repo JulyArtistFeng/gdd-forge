@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "project_id": "sample-rpg",
+    "name": "Sample RPG",
+    "stage": "prototype",
+    "target_platforms": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  "requirements": {
+    "genre": [
+      "action RPG"
+    ],
+    "interaction_model": "real-time combat and exploration",
+    "visual_requirements": [
+      "stylized 2D"
+    ],
+    "online_requirements": [
+      "offline-first"
+    ],
+    "performance_constraints": [
+      "stable frame pacing on declared target devices"
+    ],
+    "team_capabilities": [
+      "AI-assisted implementation"
+    ],
+    "tooling_constraints": [],
+    "licensing_constraints": [
+      "commercial distribution"
+    ]
+  },
+  "decision": {
+    "status": "undecided",
+    "selected_candidate_id": null,
+    "selection_basis": "undecided",
+    "rationale": "Requirements are recorded; no technology has been approved."
+  },
+  "candidates": [
+    {
+      "candidate_id": "candidate-a",
+      "label": "Candidate A",
+      "engine_or_framework": "Example runtime A",
+      "version": null,
+      "language": null,
+      "fit_summary": "Illustrative candidate for comparing platform and workflow fit.",
+      "strengths": [
+        "Candidate strengths should be researched."
+      ],
+      "risks": [
+        "Compatibility and tool access are not yet verified."
+      ],
+      "platform_fit": {
+        "desktop": "to_verify",
+        "mobile": "to_verify"
+      },
+      "integration_effort": "unknown",
+      "license_notes": "Verify the actual license."
+    },
+    {
+      "candidate_id": "candidate-b",
+      "label": "Candidate B",
+      "engine_or_framework": "Example runtime B",
+      "version": null,
+      "language": null,
+      "fit_summary": "Alternative candidate; not a recommendation.",
+      "strengths": [
+        "Candidate strengths should be researched."
+      ],
+      "risks": [
+        "Compatibility and tool access are not yet verified."
+      ],
+      "platform_fit": {
+        "desktop": "to_verify",
+        "mobile": "to_verify"
+      },
+      "integration_effort": "unknown",
+      "license_notes": "Verify the actual license."
+    }
+  ],
+  "adapters": []
+}

@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.6.0 — 2026-12-11
+
+### Added
+- Full PStack distillation: 24 principles mapped to design and implementation workflows, task routing, safe parallelism, adversarial review, context management and evidence-based handoff.
+- Technology-neutral core policy, project technology profile and optional engine/platform adapters.
+- Scope & AI Deliverability Management with project-specific budgets, reuse-before-add, dependency/test-surface analysis, P0–P3 prioritization, phased delivery and auditable scope changes.
+- Technology-profile and scope-baseline schemas, starter examples, audits and unit tests.
+
+### Changed
+- Removed engine-specific implementation assumptions from the core skill and generalized runtime verification to the user-selected stack and declared target platforms.
+- Kept engine-specific references optional and conditional; no universal content-count caps are imposed.
+
+
 ## 5.5.0 — 2026-12-11
 
 ### Added

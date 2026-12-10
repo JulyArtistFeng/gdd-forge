@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "project_id": "sample-rpg",
+    "name": "Sample RPG",
+    "stage": "prototype",
+    "target_platforms": [
+      "desktop"
+    ]
+  },
+  "baseline": {
+    "baseline_id": "scope-001",
+    "status": "draft",
+    "date": "2026-12-11",
+    "supersedes": null
+  },
+  "budget_dimensions": [
+    {
+      "dimension_id": "regions",
+      "label": "Playable regions",
+      "unit": "region",
+      "baseline_value": 3,
+      "proposed_value": 3,
+      "review_threshold_percent": 25,
+      "estimate_confidence": "medium",
+      "rationale": "Illustrative project-specific baseline."
+    },
+    {
+      "dimension_id": "creature_archetypes",
+      "label": "Unique creature archetypes",
+      "unit": "archetype",
+      "baseline_value": 18,
+      "proposed_value": 18,
+      "review_threshold_percent": 20,
+      "estimate_confidence": "low",
+      "rationale": "Variants reuse an existing archetype where the player-facing distinction permits it."
+    }
+  ],
+  "items": [
+    {
+      "item_id": "core_loop",
+      "category": "system",
+      "name": "Core gameplay loop",
+      "status": "in_scope",
+      "priority": "P0",
+      "effort": "L",
+      "player_value": 5,
+      "uniqueness": 4,
+      "reuse_value": 3,
+      "implementation_cost": 4,
+      "dependencies": [],
+      "reuse_of": null,
+      "merge_into": null,
+      "rationale": "Defines the core player experience.",
+      "verification": [
+        "Playable vertical-slice scenario"
+      ]
+    },
+    {
+      "item_id": "creature_01",
+      "category": "creature",
+      "name": "Region creature archetype 01",
+      "status": "in_scope",
+      "priority": "P1",
+      "effort": "M",
+      "player_value": 4,
+      "uniqueness": 3,
+      "reuse_value": 3,
+      "implementation_cost": 3,
+      "dependencies": [
+        "core_loop"
+      ],
+      "reuse_of": null,
+      "merge_into": null,
+      "rationale": "Provides a distinct tactical role.",
+      "verification": [
+        "Encounter and collection test"
+      ]
+    },
+    {
+      "item_id": "rare_identity_01",
+      "category": "creature_identity",
+      "name": "Regional rare identity for creature 01",
+      "status": "in_scope",
+      "priority": "P1",
+      "effort": "S",
+      "player_value": 4,
+      "uniqueness": 4,
+      "reuse_value": 5,
+      "implementation_cost": 2,
+      "dependencies": [
+        "creature_01"
+      ],
+      "reuse_of": "creature_01",
+      "merge_into": null,
+      "rationale": "Uses an existing archetype rather than adding a new species.",
+      "verification": [
+        "Identity and mutation axes remain independent"
+      ]
+    },
+    {
+      "item_id": "optional_minigame",
+      "category": "feature",
+      "name": "Optional festival minigame",
+      "status": "deferred",
+      "priority": "P3",
+      "effort": "M",
+      "rationale": "Could add variety but does not support the current prototype gate.",
+      "dependencies": [],
+      "reuse_of": null,
+      "merge_into": null,
+      "verification": []
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-001",
+      "item_id": "optional_minigame",
+      "action": "defer",
+      "rationale": "Revisit after the core loop is proven.",
+      "approved": false,
+      "impact_summary": "No current-phase implementation or QA cost."
+    }
+  ]
+}

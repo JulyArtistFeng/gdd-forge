@@ -38,15 +38,15 @@ Stars are a discovery signal, not proof of fit. For every candidate, verify repo
 
 | Project | Snapshot | License | Useful pattern | Decision |
 |---|---:|---|---|---|
-| [backnotprop/pstack](https://github.com/backnotprop/pstack) (standalone mirror of [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack), by Poteto) | 6,691 stars; updated 2026-12-10 | MIT | Agent engineering playbooks and principles including Prove It Works, statecharts, behavior-level testing, small verifiable units, root-cause debugging and benchmarking; supports Codex through the Agent Skills ecosystem | DISTILL selectively; not a game-design authority and not a substitute for project-specific Godot tests |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack) (standalone mirror of [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack), by Poteto) | repository snapshot 2026-12-11; upstream mirror tree 9fa04c93a927f6e2adf50803acd227bfb55d77af | MIT | Agent Skills for rigorous AI-assisted engineering: 24 principles, task playbooks, task routing, TDD, architecture, prototype comparison, parallel work, adversarial review, context management, skill evaluation and verification; standalone mirror documents cross-harness support including Codex | DISTILL selectively; not a game-design authority and not a substitute for project-specific Godot tests |
 
-PStack is a workflow/skills collection, not a runtime test framework. The project adaptation is documented in reference 54. Re-check repository synchronization, license and Codex adapter before installing; use only the skills needed by the current workflow.
+PStack is a workflow/skills collection, not a runtime test framework. The project adaptation is documented in reference 54. Re-check repository synchronization, license and the current agent-harness adapter before installing; use only the skills needed by the current workflow. GDD Forge distills general methods and does not depend on installing PStack.
 
 ## Distillation rules
 
 1. Record the repository, path, evidence date, license and exact pattern being learned.
-2. Explain how the pattern is redesigned for the user's genre, combat model, engine and platform.
+2. Explain how the pattern is redesigned for the user's genre, project constraints, selected technology and target platforms.
 3. Never copy third-party source, art, sound, characters, maps, story, dialogue or proprietary data unless rights and license explicitly permit it.
 4. A decompilation project without an explicit license is `STUDY_ONLY`; do not extract ROM assets or code for redistribution.
-5. Do not install multiple dialogue frameworks just because they are popular. Select one after a Godot version, localization, save/load, editor workflow and mobile test.
+5. Do not install multiple dialogue frameworks just because they are popular. Select one only after checking compatibility with the user's chosen engine/framework version, localization, save/load, authoring workflow and declared target platforms.
 6. Re-audit license, maintenance and compatibility before release. The snapshot is not a legal opinion.

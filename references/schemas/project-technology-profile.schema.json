@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JulyArtistFeng/gdd-forge/blob/main/references/schemas/project-technology-profile.schema.json",
+  "title": "GDD Forge Project Technology Profile",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "requirements",
+    "decision",
+    "candidates",
+    "adapters"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "project_id",
+        "name",
+        "stage"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "enum": [
+            "concept",
+            "prototype",
+            "vertical_slice",
+            "production",
+            "live"
+          ]
+        },
+        "target_platforms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "requirements": {
+      "type": "object",
+      "properties": {
+        "genre": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interaction_model": {
+          "type": "string"
+        },
+        "visual_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "online_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "performance_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "team_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tooling_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "licensing_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "other_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "status",
+        "selection_basis",
+        "rationale"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "undecided",
+            "proposed",
+            "approved",
+            "locked"
+          ]
+        },
+        "selected_candidate_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selection_basis": {
+          "enum": [
+            "undecided",
+            "user_selected",
+            "existing_project",
+            "evaluated_recommendation"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "decision_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "label",
+          "fit_summary",
+          "risks"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "engine_or_framework": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fit_summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "strengths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "risks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "platform_fit": {
+            "type": "object"
+          },
+          "integration_effort": {
+            "enum": [
+              "XS",
+              "S",
+              "M",
+              "L",
+              "XL",
+              "unknown"
+            ]
+          },
+          "license_notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "adapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "adapter_id",
+          "candidate_id",
+          "adapter_type",
+          "status"
+        ],
+        "properties": {
+          "adapter_id": {
+            "type": "string"
+          },
+          "candidate_id": {
+            "type": "string"
+          },
+          "adapter_type": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "selected",
+              "deprecated"
+            ]
+          },
+          "version_range": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}
