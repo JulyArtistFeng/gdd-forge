@@ -218,6 +218,11 @@ The full distribution includes detailed methods, schemas, templates and scripts.
 - `references/52-open-source-reference-distillation.md`
 - `references/53-adaptive-music-and-audio-state-machine.md`
 - `references/54-pstack-engineering-verification-distillation.md`
+- `references/55-pstack-task-routing-and-agent-workflows.md`
+- `references/56-technology-neutral-project-architecture.md`
+- `references/57-scope-and-ai-deliverability-management.md`
+- `references/schemas/project-technology-profile.schema.json`
+- `references/schemas/scope-baseline.schema.json`
 - `references/schemas/` and `references/templates/`
 - five audit scripts and their unit tests.
 
