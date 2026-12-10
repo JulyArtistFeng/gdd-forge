@@ -1,0 +1,25 @@
+{
+  "quest_id": "quest.id",
+  "quest_type": "mainline | character_story | world_story | economy | mechanic | discovery",
+  "prerequisite_quest_ids": [],
+  "trigger": "",
+  "objective_contract": "",
+  "clue_tiers": [],
+  "narrative_function": "",
+  "main_story_links": [],
+  "character_changes": [],
+  "world_state_changes": [],
+  "choice_points": [
+    {
+      "choice_id": "choice.id",
+      "options": [],
+      "immediate_feedback": "",
+      "delayed_feedback": "",
+      "persistent_flags": []
+    }
+  ],
+  "fail_state": "",
+  "miss_compensation": "",
+  "rewards": [],
+  "completion_state": ""
+}

@@ -2,10 +2,10 @@
 name: gdd-forge
 description: "Create, revise and audit production-ready game design documents and content specifications. Covers game systems, balance, narrative N0-N3, quests/dialogue, NPC/species anatomy, pets/enemies/Bosses, skill/item differentiation, world-visible equipment, combat VFX, regional events, bilingual localization, source governance and QA. Design/documentation only by default; does not implement the game."
 license: MIT
-version: 5.3.0
+version: 5.4.0
 ---
 
-# GDD Forge v5.3.0
+# GDD Forge v5.4.0
 
 Evidence-driven game design, content production and documentation QA. The Skill turns design intent into traceable, testable deliverables without confusing a complete-looking document with a proven game.
 
@@ -208,7 +208,7 @@ Every delivery lists what is complete, proposed, unverified, blocked and explici
 
 ## 11. Reference modules
 
-The full distribution includes detailed methods, schemas, templates and scripts. The v5.3.0 release adds:
+The full distribution includes detailed methods, schemas, templates and scripts. The v5.4.0 release adds:
 - `references/43-boss-visual-hierarchy.md`
 - `references/44-equipment-manifestation-and-combat-vfx.md`
 - `references/45-world-event-lifecycle-and-boss-resolution.md`
@@ -217,3 +217,32 @@ The full distribution includes detailed methods, schemas, templates and scripts.
 - `scripts/presentation_audit.py`
 
 See the repository README and release manifest for the distribution inventory.
+
+
+## 12. v5.4.0 production contracts
+
+When the project includes combat-capable enemies, use reference 46 to separate species/ontology/relationship/encounter role and to specify readable AI policies. Do not let “beast”, “monster”, “spirit beast”, “pet” and “enemy” collapse into one taxonomy.
+
+When designing Bosses, use references 43 and 47 together: the former governs visual hierarchy and readability; the latter governs signature mechanics, phases, hunt knowledge, clue fairness and Boss coverage. A Boss may be a beast, cultivator, NPC, construct, artifact, formation, spirit, disaster core or another explicitly defined origin. Count unique Boss entities separately from encounter instances.
+
+When a project has regional companion collection, use reference 48. Every required region receives at least one region-exclusive ultra-rare companion with premium visual, growth, stat and signature-skill identity. Regional mythic identity and mutation are independent persisted axes. Do not substitute a mutation skin for a regional mythic design.
+
+For narrative production, use references 49 and 50 with the N0–N3 workflow. Build one Story Bible and continuity ledger, expand each chapter into a causal playable beat sequence, connect story quests through a Quest Graph, and keep economy/mechanic tasks separate from character/world stories. A chapter outline or one cinematic scene per region is not a complete playable chapter. Dialogue requires speaker-voice, knowledge, read-aloud, skip, branch-echo and localization checks.
+
+For regional events, combine references 45 and 51. A designated region-final Boss permanently resolves its event in every prior event state, and the result propagates to save data, hazards, timers, routes, NPC dialogue, quests and environmental presentation. Keep normal climate/ecology separate. When a project declares seven regional disasters, audit all seven individually rather than assuming one shared configuration proves coverage.
+
+For research, use reference 52. Repository stars are a discovery signal only. Verify current activity, license and compatibility; distinguish adopt/adapt/distill/study-only/reject. Unlicensed decompilation projects remain study-only and never provide copied source, assets, maps, story or dialogue.
+
+## 13. v5.4.0 validation commands
+
+Run from the repository root:
+
+```bash
+python -m compileall -q scripts
+python -m unittest discover -s scripts/tests -v
+python scripts/presentation_audit.py --input examples/presentation/lingyou-presentation.sample.json
+python scripts/content_coverage_audit.py --input examples/coverage/coverage.sample.json
+python scripts/narrative_audit.py --input examples/narrative/narrative-qa.sample.json
+```
+
+A passing structural audit is not evidence of narrative quality, visual recognition, fair Boss mechanics, balance, natural dialogue, native-language quality or fun. Those require human review and playtesting.

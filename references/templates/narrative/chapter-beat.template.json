@@ -1,0 +1,20 @@
+{
+  "chapter_id": "chapter.id",
+  "entry_state": "",
+  "player_goal": "",
+  "opposition": "",
+  "escalation": "",
+  "reveal": "",
+  "choice": "",
+  "cost": "",
+  "aftermath": "",
+  "exit_hook": "",
+  "conflict_type": "",
+  "emotional_register": "",
+  "information_form": "",
+  "gameplay_pressure": "",
+  "non_boss_conflict": "",
+  "relationship_change": "",
+  "boss_id": null,
+  "scene_ids": []
+}

@@ -1,0 +1,48 @@
+{
+  "qa_policy": {"min_voice_sample_lines": 12},
+  "story_bible": {
+    "theme_question": "Can a safe world remain just if it suppresses truth?",
+    "world_canon_ref": "story_bible.md",
+    "protagonist_arc": "moves from avoiding responsibility to owning an irreversible choice",
+    "antagonist_plan": "continues independently through visible milestones and contingencies",
+    "continuity_ledger_ref": "continuity_ledger.csv",
+    "ending_states": ["preserve_the_seal", "rebuild_the_world"]
+  },
+  "chapters": [
+    {
+      "chapter_id": "chapter.investigation", "entry_state": "a witness disappears",
+      "player_goal": "find the witness before the evidence is moved", "opposition": "two factions want different evidence",
+      "escalation": "the safe route closes", "reveal": "the witness protected a false record",
+      "choice": "save the witness or preserve the record", "cost": "one lead is permanently lost",
+      "aftermath": "the surviving lead changes an ally's trust", "exit_hook": "a seal mark points to the next region",
+      "non_boss_conflict": "investigation under competing faction pressure",
+      "relationship_change": "ally begins to disclose their past", "conflict_type": "investigation",
+      "emotional_register": "unease", "scene_ids": ["scene.witness"]
+    }
+  ],
+  "scenes": [
+    {"scene_id": "scene.witness", "chapter_id": "chapter.investigation", "purpose": "reveal a contradiction",
+     "entry_state": "witness missing", "turn": "the witness admits falsifying one record",
+     "consequence": "the ally loses trust in the archive", "exit_state": "new clue found"}
+  ],
+  "quests": [
+    {"quest_id": "quest.witness", "quest_type": "character_story", "trigger": "speak to the archivist",
+     "objective_contract": "locate the witness and decide what evidence to preserve",
+     "fail_state": "witness relocates", "main_story_links": ["chapter.investigation"],
+     "miss_compensation": "a sealed copy appears in the next region",
+     "choice_points": [{"choice_id": "choice.evidence", "immediate_feedback": "ally challenges the decision",
+                        "delayed_feedback": "later dialogue changes and a service becomes unavailable"}]}
+  ],
+  "characters": [
+    {"character_id": "character.archivist", "has_dialogue": true,
+     "voice_profile": {"sentence_rhythm": "measured, clauses balanced", "vocabulary": "archival and precise",
+                       "address_terms": "formal titles", "avoidances": "does not speculate without evidence",
+                       "knowledge_boundary": "knows only records personally handled"},
+     "dialogue_sample_lines": ["I can show you the record.", "The seal was already broken.", "That is not what the witness wrote.",
+       "Read the date again.", "I do not know who moved it.", "You are asking the wrong question.",
+       "There are two copies.", "I kept one.", "The ink is newer than the paper.", "No, I did not sign this.",
+       "I will answer when I have proof.", "You may keep the duplicate."]}
+  ],
+  "localization": {"source_key_count": 24, "target_key_count": 24, "placeholder_mismatch_count": 0,
+                   "native_review_status": "pending", "read_aloud_status": "pending"}
+}

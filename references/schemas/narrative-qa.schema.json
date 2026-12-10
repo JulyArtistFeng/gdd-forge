@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GDD Forge Narrative QA Manifest",
+  "type": "object",
+  "required": ["story_bible","chapters","scenes","quests","characters"],
+  "properties": {
+    "qa_policy":{"type":"object","properties":{"min_voice_sample_lines":{"type":"integer","minimum":1}}},
+    "story_bible":{"type":"object","required":["theme_question","world_canon_ref","protagonist_arc","antagonist_plan","continuity_ledger_ref","ending_states"],"properties":{
+      "theme_question":{"type":"string"},"world_canon_ref":{"type":"string"},"protagonist_arc":{"type":"string"},
+      "antagonist_plan":{"type":"string"},"continuity_ledger_ref":{"type":"string"},"ending_states":{"type":"array","minItems":1}
+    }},
+    "chapters":{"type":"array","items":{"type":"object","required":["chapter_id","entry_state","player_goal","opposition","escalation","reveal","choice","cost","aftermath","exit_hook","non_boss_conflict","relationship_change","conflict_type","emotional_register","scene_ids"]}},
+    "scenes":{"type":"array","items":{"type":"object","required":["scene_id","chapter_id","purpose","entry_state","turn","consequence","exit_state"]}},
+    "quests":{"type":"array","items":{"type":"object","required":["quest_id","quest_type","trigger","objective_contract","fail_state"]}},
+    "characters":{"type":"array","items":{"type":"object","required":["character_id"]}},
+    "localization":{"type":"object","properties":{
+      "source_key_count":{"type":"integer","minimum":0},"target_key_count":{"type":"integer","minimum":0},
+      "placeholder_mismatch_count":{"type":"integer","minimum":0},
+      "native_review_status":{"type":"string"},"read_aloud_status":{"type":"string"}
+    }}
+  },
+  "additionalProperties": true
+}
