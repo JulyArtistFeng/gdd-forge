@@ -85,6 +85,10 @@ def audit(data):
 
     transitions = data.get("transitions", [])
     require(bool(transitions), "transitions must not be empty")
+    transition_ids = {item.get("transition_profile_id") for item in transitions if item.get("transition_profile_id")}
+    for pid, profile in index.items():
+        require(profile.get("transition_profile_id") in transition_ids,
+                f"{pid}: transition_profile_id does not resolve to a declared transition")
     for i, transition in enumerate(transitions):
         label = f"transitions[{i}]"
         for field in ("from_state", "to_state", "transition_profile_id", "sync_mode"):

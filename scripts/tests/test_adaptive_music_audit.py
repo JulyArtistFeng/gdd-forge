@@ -41,9 +41,16 @@ def valid_manifest():
                            "mythic_discovery", "ordinary_battle", "regional_event", "exploration"],
         "overlap_policy": {"boss_combat_over_mythic_discovery": True,
                            "lower_priority_action": "defer", "revalidate_before_resume": True},
-        "transitions": [{"from_state": "EXPLORATION", "to_state": "BOSS_INTRO",
-                         "transition_profile_id": "tr.bi", "sync_mode": "bar",
-                         "crossfade_seconds": 1.2}],
+        "transitions": [
+            {"from_state": "EXPLORATION", "to_state": "BOSS_INTRO", "transition_profile_id": "tr.bi", "sync_mode": "bar", "crossfade_seconds": 1.2},
+            {"from_state": "BOSS_INTRO", "to_state": "BOSS_COMBAT", "transition_profile_id": "tr.bc", "sync_mode": "bar", "crossfade_seconds": 1.0},
+            {"from_state": "BOSS_COMBAT", "to_state": "BOSS_PHASE_2", "transition_profile_id": "tr.bp", "sync_mode": "phrase", "crossfade_seconds": 1.0},
+            {"from_state": "BOSS_COMBAT", "to_state": "BOSS_VICTORY", "transition_profile_id": "tr.bv", "sync_mode": "bar", "crossfade_seconds": 1.2},
+            {"from_state": "EXPLORATION", "to_state": "MYTHIC_DISCOVERY", "transition_profile_id": "tr.pd", "sync_mode": "instant_stinger", "crossfade_seconds": 0.0},
+            {"from_state": "MYTHIC_DISCOVERY", "to_state": "MYTHIC_REVEAL", "transition_profile_id": "tr.pr", "sync_mode": "bar", "crossfade_seconds": 1.2},
+            {"from_state": "MYTHIC_REVEAL", "to_state": "MYTHIC_ENCOUNTER", "transition_profile_id": "tr.pe", "sync_mode": "phrase", "crossfade_seconds": 1.2},
+            {"from_state": "BOSS_VICTORY", "to_state": "EXPLORATION", "transition_profile_id": "tr.ex", "sync_mode": "bar", "crossfade_seconds": 2.0}
+        ],
         "restore_rules": [{"event_type": "boss_victory", "restore_target": "exploration",
                            "revalidate_world_state": True}],
         "accessibility": {"separate_music_bus": True, "music_volume_control": True,
@@ -85,6 +92,12 @@ class AdaptiveMusicAuditTests(unittest.TestCase):
         data["music_profiles"][0]["asset_rights"] = "licensed"
         errors, _, _ = audit(data)
         self.assertTrue(any("licensed asset requires license_ref" in x for x in errors))
+
+    def test_profile_transition_must_resolve(self):
+        data = valid_manifest()
+        data["transitions"] = []
+        errors, _, _ = audit(data)
+        self.assertTrue(any("transition_profile_id does not resolve" in x for x in errors))
 
     def test_restore_rule_must_resolve_to_profile(self):
         data = valid_manifest()
