@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "equipment_display_rules": {
+    "traversal_modes": ["FOOT", "MOUNT", "TRANSPORT_ARTIFACT"],
+    "mutually_exclusive_traversal": true,
+    "all_equipped_visible": true,
+    "active_artifact_slots_max": 5,
+    "passive_artifact_slots_max": 10,
+    "active_display": "full_model_inner_orbit",
+    "passive_display": "miniature_projection_outer_orbit",
+    "battle_cast_sequence": ["idle_orbit", "readiness_pulse", "orbit_break", "windup", "impact", "return_to_orbit"]
+  },
+  "artifact_rarity_aura": {
+    "white": {"color_token": "rarity.white", "motion": "fine_silver_drift"},
+    "green": {"color_token": "rarity.green", "motion": "leaf_spiral"},
+    "blue": {"color_token": "rarity.blue", "motion": "water_ring"},
+    "purple": {"color_token": "rarity.purple", "motion": "violet_arc"},
+    "gold": {"color_token": "rarity.gold", "motion": "golden_sparks"},
+    "red": {"color_token": "rarity.red", "motion": "ember_crown"}
+  },
+  "pet_realm_aura": {
+    "threshold_stage": 10,
+    "color_token": "realm.nascent_soul.gold",
+    "aura_channel": "body_wrapping_vertical_flow",
+    "derived_from": "pet_realm"
+  },
+  "transport_artifacts": [{
+    "id": "tool.transport.feijian_basic",
+    "effect": "move_speed_only",
+    "map_unlock": false,
+    "terrain_bypass": false,
+    "combat_effect": false,
+    "secondary_effects": [],
+    "display_profile_id": "display.transport.feijian_basic",
+    "movement_speed_multiplier": 1.3,
+    "traversal_tags": [],
+    "world_display": "protagonist rides a low-hovering flying sword; ground collision and all map gates remain active"
+  }],
+  "bosses": [{
+    "id": "boss.sample.guardian",
+    "silhouette_signature": "antlered serpentine crown with broad fin mantle",
+    "signature_features": ["three swept antler fins", "segmented luminous tail"],
+    "scale_multiplier": 1.9,
+    "telegraph_profile": "coiled body and water-ring target marker"
+  }],
+  "world_events": [{
+    "id": "event.sample.storm",
+    "region_id": "region.sample",
+    "active_minutes": 5,
+    "cooldown_minutes": 20,
+    "resolution_boss_id": "boss.sample.guardian",
+    "resolved_on_boss_defeat": true,
+    "timer_basis": "active_exploration_minutes",
+    "pause_during": ["menu", "dialogue_lock", "cutscene", "loading", "turn_based_battle", "offline"]
+  }]
+}
