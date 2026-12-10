@@ -1,0 +1,26 @@
+{
+  "music_profile_id": "music.region.boss.theme",
+  "event_type": "boss_combat",
+  "source_entity_id": "boss.id",
+  "cue_id": "cue.id",
+  "stem_set_id": "stems.id",
+  "priority_tier": "boss_combat",
+  "loop_policy": "seamless_loop_at_bar",
+  "transition_profile_id": "transition.boss-intro-to-combat",
+  "mix_profile_id": "mix.boss",
+  "ducking_policy": {
+    "duck_ambience": true,
+    "preserve_telegraph_sfx": true,
+    "duck_for_dialogue": true
+  },
+  "platform_variants": {
+    "pc": "mix.pc",
+    "mobile": "mix.mobile"
+  },
+  "accessibility_variants": {
+    "reduced_dynamic_intensity": "stems.reduced"
+  },
+  "asset_rights": "original",
+  "license_ref": null,
+  "restore_policy": "revalidate_world_state_then_restore_exploration"
+}

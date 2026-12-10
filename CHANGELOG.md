@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.5.0 — 2026-12-11
+
+### Added
+- Adaptive Music System for Boss and regional-mythic companion events, including priority arbitration, deferred cues, restore rules, save/load, accessibility, PC/mobile budgets and audio rights.
+- Adaptive-music JSON schema, template, example manifest, audit script and unit tests.
+- PStack-inspired engineering verification reference distilling Prove It Works, statecharts, behavior-level tests, verifiable work units and target-device benchmarking.
+
+### Preserved
+- All v5.4.0 combat identity, Boss Hunt Knowledge, regional mythic companion, narrative QA and regional recovery contracts.
+
+
 ## 5.4.0 — 2026-12-11
 
 ### Added

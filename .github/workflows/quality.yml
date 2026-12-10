@@ -22,3 +22,5 @@ jobs:
         run: python scripts/content_coverage_audit.py --input examples/coverage/coverage.sample.json
       - name: Audit narrative example
         run: python scripts/narrative_audit.py --input examples/narrative/narrative-qa.sample.json
+      - name: Audit adaptive music example
+        run: python scripts/adaptive_music_audit.py --input examples/audio/adaptive-music.sample.json

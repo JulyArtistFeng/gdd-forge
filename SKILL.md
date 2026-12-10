@@ -1,11 +1,11 @@
 ---
 name: gdd-forge
-description: "Create, revise and audit production-ready game design documents and content specifications. Covers game systems, balance, narrative N0-N3, quests/dialogue, NPC/species anatomy, pets/enemies/Bosses, skill/item differentiation, world-visible equipment, combat VFX, regional events, bilingual localization, source governance and QA. Design/documentation only by default; does not implement the game."
+description: "Create, revise and audit production-ready game design documents and content specifications. Covers game systems, balance, narrative N0-N3, quests/dialogue, NPC/species anatomy, pets/enemies/Bosses, skill/item differentiation, world-visible equipment, combat VFX, regional events, bilingual localization, source governance, adaptive music and evidence-based engineering verification. Design/documentation only by default; does not implement the game."
 license: MIT
-version: 5.4.0
+version: 5.5.0
 ---
 
-# GDD Forge v5.4.0
+# GDD Forge v5.5.0
 
 Evidence-driven game design, content production and documentation QA. The Skill turns design intent into traceable, testable deliverables without confusing a complete-looking document with a proven game.
 
@@ -208,18 +208,26 @@ Every delivery lists what is complete, proposed, unverified, blocked and explici
 
 ## 11. Reference modules
 
-The full distribution includes detailed methods, schemas, templates and scripts. The v5.4.0 release adds:
+The full distribution includes detailed methods, schemas, templates and scripts. The v5.5.0 release contains:
 - `references/43-boss-visual-hierarchy.md`
 - `references/44-equipment-manifestation-and-combat-vfx.md`
 - `references/45-world-event-lifecycle-and-boss-resolution.md`
-- `references/schemas/presentation-manifest.schema.json`
-- `references/templates/presentation/`
-- `scripts/presentation_audit.py`
+- `references/46-enemy-combat-identity-and-ai.md`
+- `references/47-boss-encounter-and-hunt-knowledge.md`
+- `references/48-regional-mythic-companion-and-mutation.md`
+- `references/49-narrative-story-quest-production.md`
+- `references/50-dialogue-voice-and-localization-qa.md`
+- `references/51-world-state-and-regional-recovery.md`
+- `references/52-open-source-reference-distillation.md`
+- `references/53-adaptive-music-and-audio-state-machine.md`
+- `references/54-pstack-engineering-verification-distillation.md`
+- `references/schemas/` and `references/templates/`
+- four audit scripts and their unit tests.
 
 See the repository README and release manifest for the distribution inventory.
 
 
-## 12. v5.4.0 production contracts
+## 12. v5.5.0 production contracts
 
 When the project includes combat-capable enemies, use reference 46 to separate species/ontology/relationship/encounter role and to specify readable AI policies. Do not let “beast”, “monster”, “spirit beast”, “pet” and “enemy” collapse into one taxonomy.
 
@@ -233,7 +241,7 @@ For regional events, combine references 45 and 51. A designated region-final Bos
 
 For research, use reference 52. Repository stars are a discovery signal only. Verify current activity, license and compatibility; distinguish adopt/adapt/distill/study-only/reject. Unlicensed decompilation projects remain study-only and never provide copied source, assets, maps, story or dialogue.
 
-## 13. v5.4.0 validation commands
+## 13. v5.5.0 validation commands
 
 Run from the repository root:
 
@@ -243,6 +251,20 @@ python -m unittest discover -s scripts/tests -v
 python scripts/presentation_audit.py --input examples/presentation/lingyou-presentation.sample.json
 python scripts/content_coverage_audit.py --input examples/coverage/coverage.sample.json
 python scripts/narrative_audit.py --input examples/narrative/narrative-qa.sample.json
+python scripts/adaptive_music_audit.py --input examples/audio/adaptive-music.sample.json
 ```
 
 A passing structural audit is not evidence of narrative quality, visual recognition, fair Boss mechanics, balance, natural dialogue, native-language quality or fun. Those require human review and playtesting.
+
+
+## 14. Adaptive music and encounter audio
+
+Use reference 53 whenever a project has Bosses, rare/collectible companions, dynamic world events or scripted encounter music. A single music director owns music state and priority; scenes emit events rather than independently starting/stopping tracks. Boss intro/combat/phase/victory and regional-mythic discovery/reveal/encounter must have distinct emotional identities. Active Boss combat outranks a lower-priority mythic discovery cue; defer the latter and revalidate the world state before resuming. Specify transitions, loop points, stems, ducking, save/load, pause/resume, audio accessibility, PC/mobile budgets and asset rights.
+
+Run the adaptive-music manifest audit. A structural pass cannot prove that music feels tense, wondrous or emotionally effective: listen to actual runtime output and review transitions on representative PC/mobile targets.
+
+## 15. PStack-inspired engineering verification
+
+Use reference 54 to translate the PStack Prove It Works principle and selected engineering methods into the project's implementation handoff. Verify the real exported/running game and observable behavior, not only schema validity, successful import, compilation or an agent's self-report. Prefer deterministic, repeatable checks and visible evidence. Apply statecharts to complex combat, pet, disaster, quest and music lifecycles; sequence large content/implementation sweeps into small verifiable units; test player-visible behavior; and benchmark actual target devices.
+
+PStack is complementary to GDD Forge, not a replacement. GDD Forge remains the design/content authority; the Godot implementation workflow owns runtime proof. Adopt only the relevant PStack skills after checking the local Codex adapter and tool capabilities. Do not claim formal correctness from a bounded model or a green test suite.
