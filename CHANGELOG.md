@@ -16,6 +16,7 @@
 
 ### Publication checks
 - Initial GitHub CI passed both Linux jobs and all Windows tests/audits, then Windows scoring logs failed under a legacy console encoding. Set Python UTF-8 I/O explicitly in the workflow; no evaluated source or stored judgments changed.
+- Corrected remote run48720292127 passed all four OS/Python jobs. Add a quality-gated, exact-head GitHub Release job with publication-only ephemeral content permission and non-overwriting tag checks.
 
 ### Boundary
 - v5.7.0 had general concision/single-source principles and task-specific manual cleanup, without this dedicated reusable tool/workflow. Similarity alone does not establish redundancy or authorize deleting current rules.

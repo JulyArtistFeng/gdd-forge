@@ -63,6 +63,8 @@ CI is configured for Windows/Linux with Python 3.12/3.13, schema checks, histori
 
 ## Layout
 
+For this release, a main-branch push whose commit message contains `[release v5.8.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
+
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Compact entry and conditional routing |
