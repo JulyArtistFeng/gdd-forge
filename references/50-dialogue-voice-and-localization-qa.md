@@ -67,3 +67,4 @@ Check stable string keys, placeholder parity, pluralization, variables, line len
 ## 6. Release gate
 
 A language is not release-ready solely because every key has a translation. Report key parity, placeholder parity, glossary compliance, line-length review, voice coverage, native review, read-aloud status and in-game verification separately.
+

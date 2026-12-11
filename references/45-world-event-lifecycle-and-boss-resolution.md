@@ -85,3 +85,4 @@ Avoid a single generic line repeated by every NPC. Use the knowledge and voice l
 ## 7. Evidence
 
 Static tests can verify state transitions, flags and spawn exclusions. Simulation can test timer boundaries and save/load. Only playtests can show whether the event duration, warning window, damage and cooldown create a fair and memorable exploration rhythm.
+

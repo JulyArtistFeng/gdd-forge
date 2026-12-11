@@ -16,6 +16,8 @@ SCOPE_ACTIONS = {"keep", "reuse", "merge", "prototype", "defer", "remove",
 
 def audit_technology(data):
     errors, warnings = [], []
+    if not isinstance(data, dict):
+        return ["technology profile must be an object"], warnings, {}
 
     def require(ok, message):
         if not ok:
@@ -38,8 +40,30 @@ def audit_technology(data):
     status = decision.get("status")
     basis = decision.get("selection_basis")
     selected = decision.get("selected_candidate_id")
-    require(status in TECH_STATUS, f"decision.status must be one of {sorted(TECH_STATUS)}")
-    require(basis in TECH_BASIS, f"decision.selection_basis must be one of {sorted(TECH_BASIS)}")
+    require(isinstance(status, str) and status in TECH_STATUS,
+            f"decision.status must be one of {sorted(TECH_STATUS)}")
+    require(isinstance(basis, str) and basis in TECH_BASIS,
+            f"decision.selection_basis must be one of {sorted(TECH_BASIS)}")
+    if not isinstance(status, str) or not isinstance(basis, str):
+        return errors, warnings, {}
+
+    platform = data.get("platform_decision")
+    if "platform_decision" in data:
+        require(isinstance(platform, dict), "platform_decision must be an object")
+        if isinstance(platform, dict):
+            platform_status = platform.get("status")
+            targets = platform.get("selected_targets", [])
+            valid_status = isinstance(platform_status, str) and platform_status in TECH_STATUS
+            require(valid_status, "platform_decision.status is invalid")
+            valid_targets = (isinstance(targets, list)
+                             and all(isinstance(t, str) and t.strip() for t in targets))
+            require(valid_targets, "platform selected_targets must be a string list")
+            if valid_targets:
+                require(len(targets) == len(set(targets)), "duplicate selected platform targets")
+                if platform_status == "undecided":
+                    require(not targets, "undecided platform decision must not select targets")
+                if valid_status and platform_status in {"approved", "locked"}:
+                    require(bool(targets), "approved/locked platform decision requires targets")
 
     candidate_index = {}
     for i, candidate in enumerate(candidates):
@@ -270,3 +294,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

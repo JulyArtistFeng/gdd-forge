@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "path": "developer/GDD.md",
+      "role": "canonical",
+      "owner": "mechanics"
+    },
+    {
+      "path": "developer/SPEC.md",
+      "role": "canonical",
+      "owner": "implementation"
+    },
+    {
+      "path": "developer/AI_ENTRY.md",
+      "role": "entry",
+      "owner": "handoff"
+    },
+    {
+      "path": "developer/FULL.md",
+      "role": "generated",
+      "owner": "compiled",
+      "sources": [
+        "developer/GDD.md",
+        "developer/SPEC.md"
+      ]
+    }
+  ],
+  "obsolete_terms": [
+    "OldPuzzleName"
+  ],
+  "min_chars": 80,
+  "near_threshold": 0.9,
+  "max_comparisons": 20000
+}

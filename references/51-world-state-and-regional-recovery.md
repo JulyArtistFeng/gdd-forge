@@ -68,4 +68,5 @@ Do not derive permanent resolution from a timer or a temporary visual. The saved
 
 ## 6. QA matrix
 
-Test Boss victory while event is READY, ACTIVE and COOLDOWN; Boss victory before the first event; save/load before and after resolution; map re-entry; New Game+; quest acceptance before and after; NPC dialogue after skipped scenes; mobile UI/map readability; and a player unable to move during transitions. Static tests verify state contracts; simulation verifies timers and save transitions; playtests verify the recovery beat feels meaningful.
+Test Boss victory while event is READY, ACTIVE and COOLDOWN; Boss victory before the first event; save/load before and after resolution; map re-entry; New Game+; quest acceptance before and after; NPC dialogue after skipped scenes; UI/map readability on approved targets; and a player unable to move during transitions. Static tests verify state contracts; simulation verifies timers and save transitions; playtests verify the recovery beat feels meaningful.
+

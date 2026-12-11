@@ -89,9 +89,9 @@ Starting, ending or replaying an event must be idempotent: duplicate callbacks c
 
 At minimum provide independent master/music/SFX/dialogue volume controls and a way to reduce or disable dynamic music intensity without disabling gameplay information. Keep critical telegraphs available through visual/other audio channels. Avoid relying on pitch, stereo position or color alone. Test mono playback, low volume, headphones/speakers and reduced-intensity settings.
 
-## 8. PC/mobile resource policy
+## 8. Approved-target resource policy
 
-Define per-platform limits for loaded music memory, concurrent layers, stream count, decode cost, preloading window, compression, sample rate and fallback behavior. Stream long-form music where appropriate; preload only the next likely cue/stems; unload unused regional packs. Mobile may reduce secondary layers or use a simpler mix, but must preserve the Boss-vs-mythic emotional distinction and essential cue identity.
+Do not select a platform through an audio budget. If targets are undecided, keep resource estimates provisional and defer platform audit until targets are declared. Define limits only for approved platforms for loaded music memory, concurrent layers, stream count, decode cost, preloading window, compression, sample rate and fallback behavior. Stream long-form music where appropriate; preload only the next likely cue/stems; unload unused regional packs. A constrained target may reduce secondary layers or use a simpler mix, but must preserve the identities of the events actually in scope. Bosses and companions are optional. Set explicit target_platforms in new manifests; legacy budget keys are declarations, not evidence of approval.
 
 All audio assets must be original, properly licensed or otherwise cleared for the intended distribution. Never extract or reuse copyrighted game music merely because it is a reference.
 
@@ -113,7 +113,8 @@ Automated/integration checks must verify:
 - Boss victory, retreat, defeat, capture, scene unload, pause/resume and save/load reach the correct music state.
 - Duplicate triggers do not duplicate players, queue entries or callbacks.
 - All referenced audio resources load; loop and transition metadata resolve.
-- PC/mobile budgets and fallback profiles are present.
+- Budgets and fallback profiles exist for each declared target, without requiring any additional platform.
 - Music volume and reduced-intensity settings affect the intended buses/layers.
 
 Human listening tests must separately judge emotional fit, memorability, loop fatigue, telegraph audibility, transition smoothness and whether players understand the event without UI text. A passing state test cannot prove a track feels tense, wondrous or moving.
+

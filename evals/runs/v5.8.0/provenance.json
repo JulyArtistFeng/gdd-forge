@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-11",
+  "generators": [
+    {
+      "session": "/root/v580_gen_genre",
+      "cases": [
+        "puzzle",
+        "farm",
+        "deck",
+        "strategy",
+        "platform",
+        "rhythm"
+      ]
+    },
+    {
+      "session": "/root/v580_gen_story",
+      "cases": [
+        "vn",
+        "antagonist",
+        "localization",
+        "research-offline",
+        "research-live",
+        "research-rights"
+      ]
+    },
+    {
+      "session": "/root/v580_gen_delivery",
+      "cases": [
+        "stack-locked",
+        "stack-open",
+        "scope",
+        "deliverability",
+        "prototype",
+        "canon"
+      ]
+    }
+  ],
+  "reviewers": [
+    "/root/v580_review_genre",
+    "/root/v580_review_story",
+    "/root/v580_review_delivery"
+  ],
+  "controls": {
+    "fork_turns": "none",
+    "generator_access": "assigned raw prompt-only files, Skill and relevant references",
+    "reviewer_access": "assigned raw outputs, fixed suite/rubric and primary research sources",
+    "tasks_per_session": 6,
+    "one_sample_per_task": true
+  },
+  "source_freeze_note": "Manifest prepared before generation. After initial core had been read by all generators, root added a total-recomputation instruction while the original story group was still finishing. Original exact core was preserved as evals/snapshots/v5.8.0-initial-core.md; story generator confirmed using already-read original core and unchanged references only. Treat as diagnostic run. The subsequent full v5.8.0-final run freezes the new source throughout generation/review.",
+  "limitations": [
+    "Same-family model generation and review",
+    "No selectable independent model or seed recorded",
+    "Grouped six unrelated tasks per generator session",
+    "No human/native/runtime/device certification"
+  ]
+}

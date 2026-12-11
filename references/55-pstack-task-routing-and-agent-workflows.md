@@ -78,3 +78,4 @@ Do not claim an instruction is effective merely because it was added. Verify it 
 The original PStack source includes harness-specific routing, models, paths, plugins and subagent conventions. GDD Forge must translate capabilities, not copy those names. At runtime, inspect which capabilities exist (file access, shell, browser, tests, subagents, version control, app automation). Drop unsupported steps, use a safe fallback and report the limitation.
 
 Never hardcode a specific model roster, editor, IDE, agent API, command, CI vendor or source-control host in the core workflow.
+

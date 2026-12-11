@@ -1,0 +1,26 @@
+{
+  "method": "UTF-8 source inspection; SHA-256; exact generated composition; targeted contract assertions; JSON parse",
+  "checks": {
+    "all_four_source_hashes_unchanged_since_scan": true,
+    "compiled_full_exact_source_composition": true,
+    "entry_retains_complete_admission_contract": true,
+    "spec_retains_complete_admission_contract": true,
+    "entry_spec_reference_exists": true,
+    "gdd_table_exact_two_contract_rows": true,
+    "spec_json_example_parses_and_matches_table": true,
+    "finite_limits_preserved": true,
+    "state_owner_and_idempotent_reward_contract_preserved": true
+  },
+  "passed": 9,
+  "total": 9,
+  "source_sha256": {
+    "developer/GDD.md": "5cf6fe5903317f5bdc81dd52c275015d4f76f76097b2c84a9ba75803d6174c2f",
+    "developer/SPEC.md": "e040e28607c1f2f7782b18241095d00bb19d8af21dbc0a752da89f8d7b8156a5",
+    "developer/AI_ENTRY.md": "2e58649cf00bb26b6263454b8630c948f644f16a1bebcbe901ee647bf6ae8f44",
+    "developer/FULL.md": "a04523331dd9a9d3643c799068831218813bf77b6aa70074fb20d03613c354b5"
+  },
+  "limits": [
+    "Checks establish document preservation and generated freshness, not runtime behavior, balance, or human playtest evidence.",
+    "Hygiene scan excludes entry/summary/generated roles from duplication detection; these were read and checked directly."
+  ]
+}

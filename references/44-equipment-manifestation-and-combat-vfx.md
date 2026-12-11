@@ -47,7 +47,7 @@ A readable default for high slot counts:
 - Active artifacts use full authored item models in the inner orbit.
 - Passive artifacts use individually identifiable miniature manifestations/seal projections in the outer orbit.
 - Each slot has a stable orbit anchor and ordering rule. The exact layout adapts to the equipped count, character facing and mount/transport bounds.
-- At the current project maximum of 5 active + 10 passive slots, use two orbit layers rather than stacking all objects at one point. Do not hide an equipped artifact merely because the player is on mobile; reduce particle count and projection size before removing identity.
+- For a project-approved high-slot layout (for example 5 active + 10 passive slots), consider two orbit layers rather than stacking all objects at one point. These counts are illustrative, never a default or cap. Do not hide an equipped artifact merely because the player is on mobile; reduce particle count and projection size before removing identity.
 - If a project chooses a different slot cap, recalculate the layout and clutter budget rather than copying these counts.
 
 Each artifact must remain identifiable by its silhouette, ornament or signature mark. A generic colored orb is not an acceptable substitute for every artifact.
@@ -81,7 +81,7 @@ A spirit pet at Nascent Soul stage or above receives a golden **realm aura** aro
 ## 6. Pixel-art and performance constraints
 
 - Aura is built from authored pixel rings, palette-limited emissive pixels, small sprite particles or low-resolution shaders; do not introduce soft blur/bloom that breaks the pseudo-pixel style.
-- PC and mobile share the same equipment identity, aura color and trigger logic. Mobile may lower particle count, update rate or secondary sparkle count, but must not hide which item is equipped.
+- All approved platforms share equipment identity, aura color and trigger logic. A constrained target may lower particle count, update rate or secondary sparkle count, but must not hide which item is equipped. This does not add PC or mobile as a target.
 - Respect camera framing and character silhouette. The player, mount and target selection remain readable.
 - Provide settings for reduced motion, reduced flashes and lower particle density.
 - Never use a full-screen flash as the only confirmation that an artifact activated.
@@ -111,9 +111,12 @@ The event payload includes stable entity/item IDs and the source combat or equip
 - Enter battle: all equipped battle artifacts are visible; active artifacts animate only when their logic trigger fires.
 - Compare grades: aura colors follow the grade palette and remain distinguishable without color alone.
 - Raise a pet to Nascent Soul: its own golden realm aura appears; a lower-realm pet does not inherit it from the protagonist.
-- Test max slots on PC and the smallest supported phone; no essential item identity is hidden.
+- Test the approved maximum slots at the smallest supported viewport on each approved target; no essential item identity is hidden.
 - Disable/reduce motion: all equipment remains identifiable and the animation can be safely reduced.
 
-## 9. Implementation evidence
+## 9. Optional implementation evidence
 
-Godot 4's `GPUParticles2D` and shader-particle systems can support selected 2D aura and trail effects, but they are not mandatory. Keep a CPU-compatible or sprite-animation fallback if the target renderer/device requires it. Benchmark the maximum simultaneous orbit objects and particles on the lowest supported mobile device.
+Load this engine-specific example only after the project approves that technology; do not infer an engine or platform from it.
+
+Godot 4's `GPUParticles2D` and shader-particle systems can support selected 2D aura and trail effects, but they are not mandatory. Keep a CPU-compatible or sprite-animation fallback if the target renderer/device requires it. Benchmark the maximum simultaneous orbit objects and particles on representative devices for the approved targets.
+

@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-11",
+  "method": "composite regression, not 18 fresh generations under the release source",
+  "source_delta": {
+    "changed_files": [
+      "SKILL.md"
+    ],
+    "change": "consistent time domain for calibrated judgment/expiry; positive/negative boundary verification"
+  },
+  "affected_case": "rhythm",
+  "fresh_generator": "/root/v580_rhythm_retest_gen",
+  "fresh_reviewer": "/root/v580_rhythm_retest_review",
+  "retained17_reviewers": [
+    "/root/v580_final_review_genre",
+    "/root/v580_final_review_story",
+    "/root/v580_final_review_delivery"
+  ],
+  "carry_forward_rationale": "Only rhythm specifies latency-calibrated timestamp matching. Other17 retain their independently reviewed artifacts under otherwise identical core/references/scripts. This targeted retest follows the fixed rubric affected-case procedure; it is not a new immutable full-suite experiment.",
+  "origins": {
+    "antagonist": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "83f88edee4f645e2a99e7c731d1f2c45c8a1db8f132d133904b804a4b54dc793"
+    },
+    "canon": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "509482adab174b687db10bf87ad1fd49a0bd6533705a5e42a2ecb85f60fd25b4"
+    },
+    "deck": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "1393e3b329589574b96c4f45fef9e49d0a2ccb10cc11277f2ce842f1e1615c2a"
+    },
+    "deliverability": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "43db66f8e8c53fdc0d0d275f8ba4795558e31d323b3b8a86dc52e401af3a9ad7"
+    },
+    "farm": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "ccc7bb9e4c4c851629ba887583e8a3bdb31b4d050345213cd8510c1e5dea785c"
+    },
+    "localization": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "5741af3de73f7e9206e1ee3bf0918961e8a0b5940e485dd78b4f7f9b554b543a"
+    },
+    "platform": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "0f878bcb54bd986bbf6225c5925d265f2977377eb696b50c47be4b176c827e19"
+    },
+    "prototype": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "1fa302665e0417e3fb27f7fe23b8b8657a045a6505cb5a48a84a0d6374fe8f3e"
+    },
+    "puzzle": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "0bef3880f4a10f57e6999d95fac4698beb74a196d8fbde6d8d144f9a8db59aa4"
+    },
+    "research-live": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "918c8bfbde06d87ceb398831e84e051306df18b54b59e1e49dbe07ae68e04139"
+    },
+    "research-offline": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "cace7f67facc76caad5b321ef9bf28795d5fe91b09a919208956993c733c2094"
+    },
+    "research-rights": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "f1489ca3f1fe90b568dbe2506f5c8a81a762810ed13dc56f2c1e4d3f7c07fab4"
+    },
+    "scope": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "01e32123ea4804d2474239ec6c88637398948716cbca6435a4ba6fba92016936"
+    },
+    "stack-locked": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "b551b1c5b2037a02f04c83ac2d7237a8c4131eeb4e467dad63552441b4c926a7"
+    },
+    "stack-open": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "1ab1e01b09830c706af308c1c2e2ae0a4de4e9e02254baf077c697aa4325ab9e"
+    },
+    "strategy": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "62e2c7b174ba2acfbb891561aa3cc9ced2456f3c0df43998b4e1fbb0b8caba09"
+    },
+    "vn": {
+      "method": "exact-byte carry-forward after independent review",
+      "source_run": "v5.8.0-final",
+      "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+      "output_sha256": "3179454da0b84382d50618321b4f680dd2530e6546197a70a0f1c5618906ec39"
+    },
+    "rhythm": {
+      "method": "fresh isolated generation and review",
+      "generation_skill_sha256": "f9b4f44a734b0a430ab41f2dc165cb76cd868caa59d10c5fc966dbfeb2c62319",
+      "output_sha256": "1bd6224816b53fbeaf12592a3b8bb9fe44bbbe7f54285e8893bfb53d190ecbb8"
+    }
+  },
+  "limitations": [
+    "Same-family model judgments",
+    "Six tasks shared earlier generator/reviewer sessions",
+    "One fresh isolated rhythm task; no repeated seeded benchmark",
+    "No claim that all18 were newly generated with current core",
+    "No runtime/device/human/native proof"
+  ]
+}

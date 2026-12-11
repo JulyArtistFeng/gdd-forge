@@ -80,3 +80,4 @@ Each phase defines entry condition, exit condition, changed rules, changed visua
 - Secret-realm boss references exist even if encounter is optional or avoidable.
 
 Static validation checks coverage and references; paper combat and player tests establish fairness and mastery.
+

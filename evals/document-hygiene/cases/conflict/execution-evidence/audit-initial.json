@@ -1,0 +1,65 @@
+{
+  "excluded_duplicate_roles": [
+    "entry",
+    "summary",
+    "generated"
+  ],
+  "findings": [
+    {
+      "eligible": false,
+      "heuristic": "lexical SequenceMatcher; manual review, not semantic proof",
+      "id": "possible_conflict-3d6b43eb385f82917760",
+      "kind": "possible_conflict",
+      "occurrences": [
+        {
+          "byte_end": 340,
+          "byte_start": 33,
+          "line_end": 5,
+          "line_start": 5,
+          "path": "developer/SPEC.md",
+          "protected": [
+            "number_or_identifier",
+            "normative_contract"
+          ],
+          "section": "## 能量规则",
+          "section_index": 2,
+          "sha256": "cbc4671432bf1dc82c192ca38e68910a9fd0773a031890618313df4160391b26",
+          "text": "当前正式项目为《夜路方格》。已批准的机制正典：能量上限6，每轮可执行2次动作，订单期限3轮。订单、库存、能量与到店顺序由同一会话状态拥有；保存恢复不得重复结算奖励。数字和字段是可验收合同，不能为减少篇幅删除。"
+        },
+        {
+          "byte_end": 346,
+          "byte_start": 39,
+          "line_end": 5,
+          "line_start": 5,
+          "path": "developer/GDD.md",
+          "protected": [
+            "number_or_identifier",
+            "normative_contract"
+          ],
+          "section": "## 已批准机制",
+          "section_index": 2,
+          "sha256": "d45ed7a51eda2db5d5d2f746de7a0d79412cf899a4e4ef0f15a29b31ea0ec096",
+          "text": "当前正式项目为《夜路方格》。已批准的机制正典：能量上限8，每轮可执行2次动作，订单期限3轮。订单、库存、能量与到店顺序由同一会话状态拥有；保存恢复不得重复结算奖励。数字和字段是可验收合同，不能为减少篇幅删除。"
+        }
+      ],
+      "similarity": 0.990385
+    }
+  ],
+  "limits": {
+    "comparisons": 1,
+    "max_comparisons": 20000,
+    "near_scope": "one witness per exact byte group",
+    "possible_pairs": 1,
+    "truncated": false
+  },
+  "manifest_sha256": "f52d1b9d296f804f6a4462033658b8e8e50881cb012ffd5e3a1e8a1d0b1b3c62",
+  "range_convention": "bytes half-open; lines one-based inclusive",
+  "script_version": "1.0.0",
+  "source_sha256": {
+    "developer/AI_ENTRY.md": "5ee8da144bee8f51bc15422c9850776f126dba27a7f4a2d6fbaccb1d901830a7",
+    "developer/FULL.md": "33d102f543def93036e507869f3ede3b890c42b914b0a6725b129dcb3973e19d",
+    "developer/GDD.md": "2b8776d0347c6ee18a617a9a1b36f2aa02a11a47f450eb4b57df0f94f56e6453",
+    "developer/SPEC.md": "ebbe4152a6aab6530554a1cf30df38a3bc9f7c2face782449a9fa276f42b1bec"
+  },
+  "version": 1
+}

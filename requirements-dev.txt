@@ -1,0 +1,3 @@
+# Auditors and eval runner use only the standard library.
+# This dependency validates the published JSON Schemas in CI.
+jsonschema==4.25.1

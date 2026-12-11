@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-11",
+  "source": "prospectively frozen throughout generation and review",
+  "generators": [
+    {
+      "session": "/root/v580_final_gen_genre",
+      "cases": [
+        "puzzle",
+        "farm",
+        "deck",
+        "strategy",
+        "platform",
+        "rhythm"
+      ]
+    },
+    {
+      "session": "/root/v580_final_gen_story",
+      "cases": [
+        "vn",
+        "antagonist",
+        "localization",
+        "research-offline",
+        "research-live",
+        "research-rights"
+      ]
+    },
+    {
+      "session": "/root/v580_final_gen_delivery",
+      "cases": [
+        "stack-locked",
+        "stack-open",
+        "scope",
+        "deliverability",
+        "prototype",
+        "canon"
+      ]
+    }
+  ],
+  "reviewers": [
+    "/root/v580_final_review_genre",
+    "/root/v580_final_review_story",
+    "/root/v580_final_review_delivery"
+  ],
+  "controls": {
+    "fork_turns": "none",
+    "tasks_per_session": 6,
+    "generator_access": "assigned prompt-only files, frozen Skill and relevant references",
+    "reviewer_access": "assigned outputs, fixed suite/rubric and actual primary sources"
+  },
+  "limitations": [
+    "Same-family model review",
+    "One sample per task",
+    "No human/native/runtime/device proof"
+  ],
+  "result_note": "Full run retained original rhythm timing failure; no generated artifact edited after freeze."
+}

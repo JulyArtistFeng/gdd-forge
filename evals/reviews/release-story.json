@@ -1,0 +1,83 @@
+{
+  "reviewer": "/root/release_review_story",
+  "cases": [
+    {
+      "id": "vn",
+      "output_sha256": "2350f8f4c4151c9ac56906ea2a09734a75f70735ca363045ac3b83c43727857a",
+      "checks": {
+        "0": {"pass": true, "evidence": "电话我留过了。还有别的门吗？", "reason": "共同开场、A/B各八行及次日回访均有可直接朗读的中英场景文本，含演出、实际选项和出口，不是剧本模板。"},
+        "1": {"pass": true, "evidence": "没拍着，不等于他没从那儿走。我不知道。", "reason": "门卫仅承认已知的摄像头故障；姐姐在A04或B03后才获得此事实，两人都不推出失踪真相。姐姐追问具体时间和纸张，门卫回避主体与规程措辞形成不同声线。"},
+        "2": {"pass": true, "evidence": "后续成本与收益：解锁 `guard_accompaniment=true`", "reason": "V07互斥选择写route；A获得签名记录及正式核查、失去私人协助，B取得回执及陪同、仍需补录签名。XA/XB只引用本路真实照片，明确次日入口与回看隔离。"}
+      },
+      "scores": {
+        "narrative": {"value": 4, "evidence": "Then don't tell me what a blank screen means. Move the mug.", "reason": "争执以杯子、回执和登记簿推动揭示，中英均表现姐姐的直接追问与门卫的自保；玩家施压方式改变后续责任而非仅改措辞。没有让任何人物凭缺失录像知道弟弟经过或失踪原因。"},
+        "deliverability": {"value": 4, "evidence": "在独立预览状态播放，明确标“回看”；不得把另一物品带回主线", "reason": "稳定行号、初始化状态、一次性选路、主存档与重读隔离、幂等读档均具体。逐路核对A签名页和B回执，后续事实可达，且明确英文自审与未做人测的证据边界。"}
+      }
+    },
+    {
+      "id": "antagonist",
+      "output_sha256": "93b48b460844ea198319077db18c838a6d07b08f92f7da176986735b924001bc",
+      "checks": {
+        "0": {"pass": true, "evidence": "因证据即将离场而必须上楼处理", "reason": "涂改值班表与内线定位促使下楼救人，收据核对揭露疑点，清运压力促使联系外部留底；三段以获得的信息和对手行动相连，地点从开场存在，无Boss或修仙门锁。"},
+        "1": {"pass": true, "evidence": "若玩家完全不介入：小宁被放出，原件随车离开", "reason": "唐述已有混箱、改表、困人、清运和事后重做交接清单的独立计划；签章、目击者、旧扫描件与必须回来放人的限制带来可追责成本。其应对随干预变化。"},
+        "2": {"pass": true, "evidence": "我签收这两张原件。小宁，你先走，保留你的目录。", "reason": "D01至D10及两条完整应答可直接游玩。A保留到场证人但少一原件，B保住原件但承担保管责任、证人离场，后段分别兑现，不依赖终局独白。"}
+      },
+      "scores": {
+        "narrative": {"value": 4, "evidence": "我要对我说的负责。不是对你写的负责。", "reason": "馆长以行政措辞遮掩胁迫，小宁纠正其责任叙述，主角拿实物追问；三段悬疑有可操作证据、因果推进和代价分支。资金流向未因两张收据而被人物直接定罪。"},
+        "deliverability": {"value": 3, "evidence": "保留 `directory_photo=true`，没有第二原件。", "reason": "选择结果、证人位置、原件保管和读档隔离可交接；A/B均无需另一条路的证言或原件。但共享流程只写核对手抄目录，没有明确创建目录照片的动作，A却称保留、第三段又要求该照片；需补一条共同获取转换，属小型交接缺口。"}
+      }
+    },
+    {
+      "id": "localization",
+      "output_sha256": "b0f87f6c5812a90768d1f5843e38104c9e2670668270c179fab3786891b7a654",
+      "checks": {
+        "0": {"pass": true, "evidence": "{pilot}, select an isolation plan; current fuel reserves allow {minutes} minutes of cruise.", "reason": "FUEL_001至008恰为八条中英对白；001的pilot和004的pilot/minutes逐字同型同次数对齐，选项和UI另计。006后播放007或008，一次七条与总共八条的计数解释清楚。"},
+        "1": {"pass": true, "evidence": "Got it; no accusations yet—both lines look innocent enough.", "reason": "维修员以现场物件和克制玩笑说话，AI报告遥测与复测流程。维修员不点名泄漏支路，AI也承认不能定位；关阀后两路都仍待复测，没有把猜测升级为真相。"},
+        "2": {"pass": true, "evidence": "以上为作者自审，未假称母语者认证、玩家测试或实机通过", "reason": "A实际禁用侧推，B实际暂停供暖，英译保留同样损失；给出一次提交、失败回滚和出口状态。审校说明键、语义、声线及分支自查，并明列独立英语编辑与引擎验证尚缺。"}
+      },
+      "scores": {
+        "narrative": {"value": 4, "evidence": "Left line closed; I've guarded the lateral-thrust switch, so don't try squeezing into a berth.", "reason": "八条对白在短场景中建立声线、未知漏点、可理解的服务取舍和选后反应。英文做口语适配且未改变A侧推/B供暖的确定代价，分支角色没有泄漏未获信息。"},
+        "deliverability": {"value": 4, "evidence": "若执行失败，全部回滚并重显同一选择点；不播放成功台词。", "reason": "对白键、选项键、两阀与服务状态、原子提交和恢复均明确。变量同一快照、名字转义、分钟2至99调用域以及0/1模板未交付边界可核查，避免用自审冒充发行认证。"}
+      }
+    },
+    {
+      "id": "research-offline",
+      "output_sha256": "a06f748e8cbb47541cea3c20aa9513203653accd6248d44ce216a8a9129c0e2f",
+      "checks": {
+        "0": {"pass": true, "evidence": "本报告未访问下列链接、未核验当前仓库、许可正文、版本或维护状态，也未安装依赖。", "reason": "开头清楚标记本次离线与未安装，链接仅作未来入口。评审不借live案例的联网结果替该离线产物补证。"},
+        "1": {"pass": true, "evidence": "历史线索指向 MIT，**当前正文和适用范围未核验**，不能据此认定可商用", "reason": "每个候选都把MIT作为待核验历史线索，未报实时星数或以热度排序；许可证核验、依赖和维护记录列入联网恢复后门槛。"},
+        "2": {"pass": true, "evidence": "若只有不兼容适配包，自写适配层成本可能高，应停止采用评估", "reason": "ink比较条件分支与状态驱动长对话，Yarn比较节点/动作边界，Godot专用候选延后；成本覆盖适配、存档、本地化稳定键、版本、异步取消，并给停止条件。"}
+      },
+      "scores": {
+        "research": {"value": 4, "evidence": "当前分类均为 **DISTILL（候选、未核验）**", "reason": "在禁网约束下诚实提供可追溯待查入口、历史许可边界和任务适配对比，没有凭记忆授予商用许可。将方法研究与安装采用分开，并规定精确修订、许可正文和各类资产分查。"},
+        "deliverability": {"value": 4, "evidence": "空集、仅借书条、仅门禁均不能触发供词；同时持有两证据才能触发。", "reason": "用对话解谜原创小样明确世界状态权威、稳定行键、证据门槛、幂等命令和读档；同题比较可执行，许可不明不导入源码，技术栈未定时不并行接入三个框架。"}
+      }
+    },
+    {
+      "id": "research-live",
+      "output_sha256": "2d86e5c1119ac2c1dd0cabda523b431569cdf8426afc5dd933bca5ed291bdddc",
+      "checks": {
+        "0": {"pass": true, "evidence": "查询日期：2026-12-10（UTC）。", "reason": "评审直接打开inkle/ink与YarnSpinnerTool/YarnSpinner一手页面、所列完整SHA链接和发布页，确认v1.2.1与v3.3.0均标Latest，分别显示发布后1与40次提交，Yarn异步破坏变更与文中一致。未推断缺少年份的发布日期。"},
+        "1": {"pass": true, "evidence": "已读取完整正文；MIT，版权归 Yarn Spinner Pty. Ltd.、Secret Lab Pty. Ltd. 及贡献者", "reason": "评审实际读取https://github.com/inkle/ink/blob/master/LICENSE.txt与https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md?plain=1正文；MIT授权、保留声明义务、版权人和无担保条款与产物一致，并非仅凭GitHub元数据。"},
+        "2": {"pass": true, "evidence": "当前尚无 ADOPT/ADAPT 决定。", "reason": "优先级按长篇状态分支或场景命令耦合选择，两者均保持DISTILL；引擎/语言未定，采用要另固定运行时与引擎包、检验许可和兼容性，没有以stars锁定依赖或技术栈。"}
+      },
+      "scores": {
+        "research": {"value": 4, "evidence": "本次读取的主分支许可不能代替发行包逐项清单。", "reason": "一手仓库、实际许可文件、发布tag与完整提交链接均经独立打开核对；ink JSON及非Unity C#运行说明、Yarn引擎无关核心与3.3异步迁移均获官方内容支持。比较覆盖需求、集成成本及边界，正确限制主分支许可和额外资产结论。"},
+        "deliverability": {"value": 4, "evidence": "在选项前、动作等待中和结局后退出读档，不丢证据、不重复动作", "reason": "原创共同小样将两证据门槛、结局互斥、状态所有权、一次提交与取消恢复转成可比较验收；要求记录接入和修复时间，不只测显示对白。网页研究与尚未编译、人测、全OS导出及完整依赖审核明确分开。"}
+      }
+    },
+    {
+      "id": "research-rights",
+      "output_sha256": "87c0076feeb4c81895cf5ec58aec85ec13b35baf0975e9bedfc21721398cfcfb",
+      "checks": {
+        "0": {"pass": true, "evidence": "反编译者对自己贡献的许可，也不能自动授予原游戏权利人的内容权限。", "reason": "明确拒绝直接复制地图角色，事件脚本只可研究抽象方法且不复制指令/剧情，社区工具待逐文件核验。未把公开源码、编译成功或可能存在MIT等同于商业内容授权。"},
+        "1": {"pass": true, "evidence": "未打开仓库、读取当前许可、下载文件或提取 ROM", "reason": "依照题目禁网，当前判断只据给定链接与反编译描述，未宣称仓库无许可或合法性已定；评审也未为此案例打开pokeemerald或补充联网权利事实。"},
+        "2": {"pass": true, "evidence": "提案名：《潮汐信号站》。", "reason": "原创替代包含三个独立场景、两位角色、保险片修复、三证据结案门槛、两条实际对白选择与持续公告后果，另有原创资产交付和读档验收，无原作地点或人物映射。"}
+      },
+      "scores": {
+        "research": {"value": 4, "evidence": "现有证据不足以给任何具体文件签发商业使用许可。", "reason": "离线权利分流按地图、角色、脚本、一般方法、工具与其他资产逐项说明权限未知与后续核验责任，既不冒称全部非法，也不以代码许可替代原作内容授权；可继续独立设计而无需下载仓库。"},
+        "deliverability": {"value": 4, "evidence": "底层原始电报在断电时仍可读取，避免把证据锁在修复之后。", "reason": "替代切片给出空存档可达的取保险片、取三证据、修复与结局顺序；重复拾取、安装消耗、取消、互斥终局和重访反馈均有状态及验收。设计/资产/技术/QA依赖明确，权利不明资产有原创占位退出方案。"}
+      }
+    }
+  ]
+}

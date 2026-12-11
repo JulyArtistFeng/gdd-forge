@@ -1,5 +1,38 @@
 # Changelog
 
+## 5.8.0 — 2026-12-11
+
+### Added
+- Explicit document-hygiene workflow: classify source/entry/summary/generated roles, inspect redundancy/conflict/history evidence, edit authorized sources and regenerate dependents.
+- Portable paragraph audit with exact/near candidates, protected contracts and intentional compiled-book checks.
+- Hash-bound exact-prose cleanup plans and revalidated candidate generation; no arbitrary semantic deletion or silent source overwrite.
+- Adversarial tests and independent cleanup tasks. The v5.7.0 outputs remain historical evidence and are not relabeled as v5.8.0 proof.
+- Explicit numerical-plan subtotal/buffer/capacity recomputation after a retained failing generated example; separate new full-suite evaluation.
+- Consistent calibrated timing/expiry domains after a second retained failure; fresh isolated rhythm retest plus17 reviewed artifacts with verified lineage, explicitly a composite regression.
+
+### Local validation
+- Three independent cleanup-task artifacts pass; final-tool scan replays and29 focused tests (28pass/1host skip).
+- Full test suite124run:113pass/11skip; schema dependency and host symlink limits are explicit. The18-case composite regression passes54checks; earlier failed18-case runs remain unchanged. CI has not run for this unpublished revision.
+
+### Boundary
+- v5.7.0 had general concision/single-source principles and task-specific manual cleanup, without this dedicated reusable tool/workflow. Similarity alone does not establish redundancy or authorize deleting current rules.
+
+## 5.7.0 — 2026-12-11
+
+### Changed
+- Compact core with conditional genre, feature, platform and technology routing; preserve approved project choices without imposing historical RPG examples.
+- Require worked-rule arithmetic, mechanic isolation, branch evidence continuity and finite no-input exits for temporary cues.
+- Make coverage, presentation and audio audits support explicit project applicability while validating every supplied reference.
+- Validate actual music-event priority tiers, declared platform budgets, disabled-empty modules and malformed new fields consistently.
+
+### Added
+- Frozen 18-task output evaluations with baseline, candidate, failed preflight and final artifacts, independent quote-backed review and reproducible scoring.
+- Prompt integrity checks, source/script fingerprints, portable evidence bytes and adversarial audit/evaluator regressions.
+- Windows/Linux, Python 3.12/3.13 CI with mandatory schema validation, historical replay and final release gates.
+
+### Evidence boundary
+- Model-generated design artifacts and structural validation do not establish runtime correctness, native-language certification, fun, balance or device performance. See evals/REPORT-v5.7.0.md for the retained results and limitations.
+
 ## 5.6.0 — 2026-12-11
 
 ### Added
@@ -41,3 +74,4 @@
 ### Preserved
 - Boss visual hierarchy, equipment manifestation, artifact VFX/aura, transport artifact constraints and regional disaster lifecycle from v5.3.0.
 - Design-only default; no game implementation is implied.
+

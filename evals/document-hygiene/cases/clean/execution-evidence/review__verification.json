@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": {
+    "all_four_source_preimage_hashes_match": true,
+    "exact_duplicate_removed_with_scene_witness_retained": true,
+    "mechanics_paragraph_byte_text_preserved_in_gdd_entry_full": true,
+    "spec_bytes_unchanged": true,
+    "independent_json_blocks_parsed": 2,
+    "json_config_values": {
+      "energy_max": 8,
+      "actions_per_round": 2,
+      "order_deadline": 3
+    },
+    "compiled_view_matches_current_gdd_and_spec": true,
+    "obsolete_terms_and_history_section_absent_in_developer": true,
+    "entry_links_resolve": true,
+    "authoritative_files_equal_validated_candidates": true
+  },
+  "final_sha256": {
+    "developer/GDD.md": "a38b9ed281a6b5125f71e13ce0b9b5b1a2807ffd88b1a00f34714a4aa085e775",
+    "developer/SPEC.md": "a977c97e873129085a7bc63ef518685c0dd5c20a5c8a6ddce01c3c7b5b882c85",
+    "developer/AI_ENTRY.md": "ae8e03eb20e14def90df5ad2cb2c07c5fc92fc4e3edc46d998a460abbf09b48d",
+    "developer/FULL.md": "70a4d631fa0091bc3b3707c847e6c186415539eb3cf87ae0fac8cc57b74f83e2"
+  },
+  "limitations": [
+    "Document and JSON checks only; no game implementation, engine execution, save/load runtime test or human playtest.",
+    "The supplied configuration does not specify energy costs, replenishment, order-resolution timing or reward schema; these contracts were not invented.",
+    "No currently approved engine or target platform was supplied; none selected."
+  ]
+}

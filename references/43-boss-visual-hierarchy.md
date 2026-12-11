@@ -56,7 +56,7 @@ A humanoid yaoguai must retain its species-readable features. Human form does no
 
 - **1.5-second recognition test:** show a normal-scale gameplay screenshot without nameplate/UI. Reviewers identify which figure is the boss.
 - **Silhouette test:** black-fill the boss and normal enemies; the boss outline must remain distinguishable.
-- **Thumbnail test:** shrink to the smallest supported mobile viewport; signature features must survive.
+- **Thumbnail test:** shrink to the smallest approved target viewport; signature features must survive.
 - **Telegraph test:** ask a player what the boss is about to do and which cells are unsafe.
 - **Style test:** compare against the project's style bible; no HD-2D, painterly or unpixelated effect may slip in.
 - **Audio test:** identify the boss entrance/action from its motif without relying on the image.
@@ -64,10 +64,13 @@ A humanoid yaoguai must retain its species-readable features. Human form does no
 
 Automated checks can verify that fields exist and scale values are bounded. Only visual blind tests and playtests can establish recognition and pressure.
 
-## 7. Evidence and references
+## 7. Optional technology evidence
+
+Read the following example only if that engine/version has been approved. It does not choose the project stack or target platforms.
 
 For Godot 4, `GPUParticles2D` is a 2D particle emitter configured through a process material or shader material; particle shaders are a GPU-particle feature. Treat these as implementation capabilities, not as a design mandate. Choose GPU/CPU particle paths against the project's compatibility renderer, device targets and performance budget.
 
 - Godot Engine documentation: `GPUParticles2D` and 2D particle systems.
 - Godot Engine documentation: particle shaders.
 - Reference asset packs may help study layered character sheets, sprite scale and animation coverage, but never treat their art style or license as a substitute for this project's art bible and license audit.
+

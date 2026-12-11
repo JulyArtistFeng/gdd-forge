@@ -258,6 +258,72 @@
         },
         "additionalProperties": true
       }
+    },
+    "platform_decision": {
+      "type": "object",
+      "required": [
+        "status",
+        "selected_targets"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "undecided",
+            "proposed",
+            "approved",
+            "locked"
+          ]
+        },
+        "selected_targets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rationale": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "undecided"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "selected_targets": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "approved",
+                  "locked"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "selected_targets": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

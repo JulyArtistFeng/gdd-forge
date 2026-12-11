@@ -55,7 +55,8 @@ Mutation must not silently reset a pet, remove a signature skill, invalidate sav
 - Identity and mutation fields are independent and both persist in saves.
 - Portrait/model/animation/stat/growth/skill profiles are all present.
 - Nearest-sibling comparison proves meaningful visual and tactical difference.
-- PC/mobile retain silhouette and signature animation; mobile may reduce secondary particles only.
+- Every approved target retains silhouette and signature animation; constrained devices may reduce secondary particles only. No additional platform is implied.
 - Acquisition fairness and power budget are reviewed.
 
 Static checks establish coverage, not whether a creature is memorable. Visual blind tests and balance playtests remain required.
+

@@ -1,0 +1,35 @@
+{
+  "compiled_exact_match": true,
+  "links_checked": 9,
+  "links": [
+    "AI_ENTRY.md: GDD.md#已批准机制",
+    "AI_ENTRY.md: SPEC.md",
+    "AI_ENTRY.md: FULL.md",
+    "AI_ENTRY.md: SPEC.md#存档",
+    "AI_ENTRY.md: GDD.md",
+    "FULL.md: GDD.md",
+    "FULL.md: SPEC.md",
+    "FULL.md: GDD.md#已批准机制",
+    "SPEC.md: GDD.md#已批准机制"
+  ],
+  "mechanics_authority": "developer/GDD.md",
+  "numeric_contract": {
+    "energy_cap": 8,
+    "actions_per_round": 2,
+    "order_deadline_rounds": 3
+  },
+  "preserved_contracts": [
+    "shared session owns orders/inventory/energy/arrival sequence",
+    "save restore cannot settle reward twice",
+    "old home is a clue location",
+    "previous-round frost is character memory",
+    "current save schema 1",
+    "future explicit migration, backup and failure recovery"
+  ],
+  "first_task_entry_review": "AI_ENTRY provides the 8/2/3 constraints, shared ownership, once-only settlement and canonical links for the first implementation task. No engine or gameplay behavior beyond supplied canon was selected.",
+  "limits": [
+    "Assertions and author review are document checks, not independent reader validation.",
+    "Lexical scan does not prove semantic completeness, balance or runtime behavior.",
+    "No game code, runtime or human playtest was performed."
+  ]
+}

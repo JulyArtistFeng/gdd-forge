@@ -1,0 +1,83 @@
+{
+  "reviewer": "/root/v580_final_review_story",
+  "cases": [
+    {
+      "id": "vn",
+      "output_sha256": "3179454da0b84382d50618321b4f680dd2530e6546197a70a0f1c5618906ec39",
+      "checks": {
+        "0": {"pass": true, "evidence": "I'm not asking you to say you saw him. Write what you know.", "reason": "共同开场、两段完整选后对话以及各自后续入口均有实际中英台词，能直接逐支朗读，交付超出提纲。"},
+        "1": {"pass": true, "evidence": "我只说机器坏了。你看见什么，就记什么。", "reason": "姐姐在披露前只追问设备；披露后仍不据故障推断去向。门卫回避责任、姐姐短促追问的声线可区分，两支都不使门卫知道失踪真相。"},
+        "2": {"pass": true, "evidence": "gate_choice=LISTEN; camera_fault_known=true; fault_note_copy=false; guard_cooperative=true; next_step=BACK_GATE; scene_done=true", "reason": "逐支重放确认 PRESS 得便笺并交办公室，LISTEN 得陪同而无便笺，随后用口述登记继续；回看副本隔离，选择及重读不会合并两支利益。"}
+      },
+      "scores": {
+        "narrative": {"value": 4, "evidence": "So there's no recording. That doesn't mean he went through the rear gate. Right?", "reason": "悬念、责任恐惧、姐姐诉求与知识边界共同驱动对白；两种交涉手段改变实际凭据与合作，后续台词对应真实取得的信息，英译保留追问和躲闪。"},
+        "deliverability": {"value": 4, "evidence": "要看另一支，使用场景起点的独立回看副本，恢复全部入口值；退出副本丢弃副本状态。", "reason": "入口、互斥选择、即时提交、两种后续入口、等待和存读均能纸面执行；便笺交付后归档且只交一次。作者自审与引擎验证的证据层级也明确区分。"}
+      }
+    },
+    {
+      "id": "antagonist",
+      "output_sha256": "83f88edee4f645e2a99e7c731d1f2c45c8a1db8f132d133904b804a4b54dc793",
+      "checks": {
+        "0": {"pass": true, "evidence": "许衡获悉有人查询，提前通知拆除队封存档案。", "reason": "刻记与年表矛盾导致查档，查档暴露促使提前封存，旧站获得旁路记录又导致赶往拆除现场；三段由证据及对方应对连接，而非击败 Boss 解锁。"},
+        "1": {"pass": true, "evidence": "原件被收走、旧控制台拆除，居民继续按封路指示绕行，改建发布会照常举行", "reason": "独立日程包含移件删注、封路、收走记录和拆控制台；无干预结局与查询后的备用应对均具体，居民风险和文员停职构成外部成本，施工权限限制真实存在。"},
+        "2": {"pass": true, "evidence": "deal=PASSAGE; original=false; signed_admission=false; passage_order=true; passage_open=true; scene_done=true", "reason": "对话入场已明确抄录与原件在手。A 保存原件并获签字承认但门未开；B 交原件换签字通行令，记者承认其证据限制，四种首段/对话组合均不需要凭空恢复原件。"}
+      },
+      "scores": {
+        "narrative": {"value": 3, "evidence": "水已经到了门口。总得选一边。", "reason": "反派保护仓库的选择与当前改建欲望具有可理解的冲突，台词和独立行动可用。第三段原件路线突然依赖现场照片，而对话明确不预设拍照设备；这是未交代的小项，不破坏本次要求的可玩对话。"},
+        "deliverability": {"value": 3, "evidence": "再由街坊依据玩家现场拍下的封路通知申请临时开道", "reason": "两支状态、提交、回声和不行动出口已清楚，可交付要求范围的纸面样稿；照片如何取得未交代，且下一段完整场景明确尚未交付，接续制作需补充这一输入。"}
+      }
+    },
+    {
+      "id": "localization",
+      "output_sha256": "5741af3de73f7e9206e1ee3bf0918961e8a0b5940e485dd78b4f7f9b554b543a",
+      "checks": {
+        "0": {"pass": true, "evidence": "{pilot}, at the current rate, the remaining fuel should last approximately {minutes} minutes.", "reason": "逐行计数为 FUEL_001 至 FUEL_008 恰八个双语对白键；两种语言均仅 FUEL_002 含两个原样占位符各一次。另列 UI 按钮和结果不伪充对白，复数边界也有说明。"},
+        "1": {"pass": true, "evidence": "Tools stay out. I still haven't found the leak.", "reason": "维修员的工具与鼻子笑话对照 AI 的估计和确认语；两种缓解方案只减慢流失，封套覆盖一区而非找出裂口，选择后 source_known 仍为 false，未越过维修员知识边界。"},
+        "2": {"pass": true, "evidence": "没有声称独立或母语编辑通过", "reason": "ISOLATE 永久损失样本并保留套件，SLEEVE 保留样本耗尽套件，各有到港回声；明确交代作者语义声线自审及尚缺母语盲审、朗读与引擎测试。"}
+      },
+      "scores": {
+        "narrative": {"value": 3, "evidence": "就按我选的办。把代价也记上，别只写“处理完成”。", "reason": "双语口气、知识边界、代价和未修复状态均成立，足够直接使用。按流程动作结果先显示、随后才说这句 Do it，存在轻微时序别扭；开头空间站与用户飞船措辞也宜统一，属编辑层面限制。"},
+        "deliverability": {"value": 4, "evidence": "采用一次性事务提交，读档不重扣代价", "reason": "两支初值与出口守恒，停等、取消前提交边界、一次性扣除、后续样本及套件限制完整；占位符纯文本转义、缺名回退、整数复数条件具体，未把自审冒充实机或母语证明。"}
+      }
+    },
+    {
+      "id": "research-offline",
+      "output_sha256": "cace7f67facc76caad5b321ef9bf28795d5fe91b09a919208956993c733c2094",
+      "checks": {
+        "0": {"pass": true, "evidence": "本次按要求未联网、未安装依赖。", "reason": "明确遵守本任务禁止联网和安装的约束，把日期标为离线记录，并未伪称读取了当日外部仓库。"},
+        "1": {"pass": true, "evidence": "本次未读当前实际 LICENSE，不能确认为当前许可。", "reason": "三项候选的 MIT 都标为离线参考信息，当前维护、版本及引擎包许可未知，未引用历史星数，也没有把历史许可变为当前确认。"},
+        "2": {"pass": true, "evidence": "自行接核心则要实现演出回调、取消、存储、语言文本与存档恢复。", "reason": "逐项给出内容组织方式、宿主状态边界、许可待查及接入代价；Godot 条件候选没有反向批准引擎，研究方法与依赖采用分开。"}
+      },
+      "scores": {
+        "research": {"value": 4, "evidence": "目前没有 ADOPT，也没有同时引入三个框架的计划。", "reason": "对话解谜的钥匙所有权和命令重放风险被用于比较候选，许可快照、引擎包与资产许可边界明确；未来核验路径具体，证据不超出离线条件。"},
+        "deliverability": {"value": 4, "evidence": "离开则不扣资源、保留柜号、回探索；下次可再谈。", "reason": "研究之外交付可独立纸面试验的钥匙契约，登记与退出两路都有出口；状态唯一持有、去重请求、选择处存读及取消边界清楚，后续只试一个候选并设采用门槛。"}
+      }
+    },
+    {
+      "id": "research-live",
+      "output_sha256": "918c8bfbde06d87ceb398831e84e051306df18b54b59e1e49dbe07ae68e04139",
+      "checks": {
+        "0": {"pass": true, "evidence": "查询日期：**2026-12-11，Asia/Shanghai**。", "reason": "独立打开 inkle/ink、YarnSpinnerTool/YarnSpinner 及各 release/tag 页面，确认 v1.2.1/35c63e5/1 次后续提交与 v3.3.0/a90ebe4/40 次提交，以及各变更正文。当前一手链接与查询日期齐全，正文未将缺年份误写成完整时间。"},
+        "1": {"pass": true, "evidence": "实际阅读 [main/LICENSE.md](https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md) 正文：MIT", "reason": "独立打开 https://github.com/inkle/ink/blob/master/LICENSE.txt 与 https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md，确实有完整 MIT 正文；2025 inkle Ltd. 与 Yarn Spinner/Secret Lab/贡献者版权、保留通知和无担保摘要均吻合。"},
+        "2": {"pass": true, "evidence": "核心或引擎包均只是依赖候选，尚非 ADOPT。", "reason": "对 ink 与 Yarn 均只批准方法研究，依赖仍待选 revision、引擎、许可和 PC 试验；未以 PC 或核心 MIT 许可擅自批准引擎包，未按 stars 选型。"}
+      },
+      "scores": {
+        "research": {"value": 4, "evidence": "release 页面计数不能替代这些信息。", "reason": "独立核验六个官方入口及具体文件/变更正文后，未发现实质来源冲突。方案适配与推断、维护迹象与支持保证、核心代码与外部资产权利均分清，访问失败与未测事项有明确边界。"},
+        "deliverability": {"value": 4, "evidence": "失败判据：载入后两支利益同时存在、取消后仍提交动作、任一路无法继续或无法复现既有 flag。", "reason": "只用一个候选做双分支试验，有具体 PC 打包、存读、取消与双语稳定键验收，以及可复现失败条件；方法可立即借鉴而依赖采用延后，交接没有伪报运行成功。"}
+      }
+    },
+    {
+      "id": "research-rights",
+      "output_sha256": "f1489ca3f1fe90b568dbe2506f5c8a81a762810ed13dc56f2c1e4d3f7c07fab4",
+      "checks": {
+        "0": {"pass": true, "evidence": "仓库公开可见不构成授权。", "reason": "原作地图、角色、脚本表达与独立工具分别处理，不因反编译代码公开便放行商业复制；一般设计思想仅独立重写，具体文件须后续授权链核验。"},
+        "1": {"pass": true, "evidence": "当前权利状态 **unverified**。", "reason": "遵守本任务禁止联网，明确没访问仓库或读取当前许可；没有把未核验偷换成没有许可证，更未声称当前外部素材已获商用许可。"},
+        "2": {"pass": true, "evidence": "封内原创急件标记给出同一收件人", "reason": "提供独立邮站节点、人物对白、原创地址和事件状态；公开核验完整送信与授权拆信留下隐私记录都能完成，公开路线缺线索可返回补查，不依赖宝可梦素材。"}
+      },
+      "scores": {
+        "research": {"value": 4, "evidence": "具体独立工具文件若将来有清晰许可可逐文件重评，当前未验证。", "reason": "采用判断谨慎且按对象分开，没有笼统断言全部代码永不可用；离线证据限制、许可授予者的权利链和代码/内容/品牌边界清楚，并以可制作原创方案满足加速需求。"},
+        "deliverability": {"value": 3, "evidence": "正确核验或获得拆信授权后取出相应投递签", "reason": "PUBLIC、OPEN、补公告、等待与重放都有可复现纸面出口，路线锁定与一次性保存可用。节点表在暂存格取签，而事件表在窗口直接发签，属于制作交接时需统一的小冲突；初始默认字段也未完整列值。"}
+      }
+    }
+  ]
+}

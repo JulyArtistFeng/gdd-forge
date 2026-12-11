@@ -16,12 +16,65 @@ def audit(data):
         if not ok:
             errors.append(message)
 
+    if not isinstance(data, dict):
+        return ["manifest must be an object"], warnings, {}
+
+    def check_types(row, fields, label):
+        for field, kinds in fields.items():
+            if field in row and type(row[field]) not in (kinds if isinstance(kinds, tuple) else (kinds,)):
+                errors.append(f"{label}.{field} has invalid type")
+
+    def string_list(value, label):
+        require(isinstance(value, list) and all(isinstance(x, str) for x in value),
+                f"{label} must be a string list")
+
+    rows = {
+        "music_profiles": {key: str for key in ("music_profile_id", "event_type", "cue_id",
+            "priority_tier", "loop_policy", "transition_profile_id", "asset_rights", "license_ref")},
+        "bosses": {"boss_id": str, "phase_count": int, "music_profile_ids": dict},
+        "regional_mythic_companions": {"pet_id": str, "music_profile_ids": dict},
+        "transitions": {"from_state": str, "to_state": str, "transition_profile_id": str,
+                        "sync_mode": str, "crossfade_seconds": (int, float)},
+        "restore_rules": {"event_type": str, "restore_target": str, "revalidate_world_state": bool},
+    }
+    for field, fields in rows.items():
+        values = data.get(field, [])
+        if not isinstance(values, list):
+            errors.append(f"{field} must be a list")
+            continue
+        for i, row in enumerate(values):
+            label = f"{field}[{i}]"
+            if not isinstance(row, dict):
+                errors.append(f"{label} must be an object")
+                continue
+            check_types(row, fields, label)
+            links = row.get("music_profile_ids")
+            if isinstance(links, dict):
+                require(all(isinstance(x, str) for x in links.values()),
+                        f"{label}.music_profile_ids must contain string references")
+    for field in ("priority_order", "target_platforms"):
+        if field in data:
+            string_list(data[field], field)
+    check_types(data, {"overlap_policy": dict, "accessibility": dict, "platform_budgets": dict}, "manifest")
+    overlap = data.get("overlap_policy")
+    if isinstance(overlap, dict):
+        check_types(overlap, {"lower_priority_action": str}, "overlap_policy")
+    budgets = data.get("platform_budgets")
+    if isinstance(budgets, dict):
+        for platform, budget in budgets.items():
+            if not isinstance(budget, dict):
+                errors.append(f"platform_budgets.{platform} must be an object")
+            else:
+                check_types(budget, {"max_concurrent_layers": int,
+                    "max_loaded_music_mb": (int, float), "budget_status": str},
+                    f"platform_budgets.{platform}")
+    if errors:
+        return errors, warnings, {}
+
     profiles = data.get("music_profiles", [])
     bosses = data.get("bosses", [])
     pets = data.get("regional_mythic_companions", [])
     require(bool(profiles), "music_profiles must not be empty")
-    require(bool(bosses), "bosses must not be empty")
-    require(bool(pets), "regional_mythic_companions must not be empty")
 
     index = {}
     for i, profile in enumerate(profiles):
@@ -57,6 +110,8 @@ def audit(data):
             require(bool(links.get("phase")), f"{bid}: multi-phase Boss requires phase music")
             if links.get("phase"):
                 resolve_profile(bid, "phase", links["phase"], "boss_phase")
+        for role, profile_id in links.items():
+            resolve_profile(bid, role, profile_id)
 
     for i, pet in enumerate(pets):
         pid = pet.get("pet_id", f"pet[{i}]")
@@ -67,17 +122,28 @@ def audit(data):
             require(bool(links.get(role)), f"{pid}: music_profile_ids.{role} is required")
             if links.get(role):
                 resolve_profile(pid, role, links[role], event_type)
+        for role, profile_id in links.items():
+            resolve_profile(pid, role, profile_id)
 
     priority = data.get("priority_order", [])
-    require("boss_combat" in priority, "priority_order must include boss_combat")
-    require("mythic_discovery" in priority, "priority_order must include mythic_discovery")
-    if "boss_combat" in priority and "mythic_discovery" in priority:
-        require(priority.index("boss_combat") < priority.index("mythic_discovery"),
-                "boss_combat must outrank mythic_discovery")
+    declared_events = {profile.get("event_type") for profile in profiles}
+    require(len(priority) == len(set(priority)), "priority_order must not contain duplicates")
+    for profile in profiles:
+        tier = profile.get("priority_tier")
+        require(bool(tier) and tier in priority,
+                f"priority_order must include declared priority tier {tier!r}")
+    combat_tiers = {p.get("priority_tier") for p in profiles if p.get("event_type") == "boss_combat"}
+    discovery_tiers = {p.get("priority_tier") for p in profiles if p.get("event_type") == "mythic_discovery"}
+    for combat in combat_tiers:
+        for discovery in discovery_tiers:
+            if combat in priority and discovery in priority:
+                require(priority.index(combat) < priority.index(discovery),
+                        "boss_combat must outrank mythic_discovery")
 
     overlap = data.get("overlap_policy", {})
-    require(overlap.get("boss_combat_over_mythic_discovery") is True,
-            "overlap_policy must preserve Boss combat over mythic discovery")
+    if "boss_combat" in declared_events and "mythic_discovery" in declared_events:
+        require(overlap.get("boss_combat_over_mythic_discovery") is True,
+                "overlap_policy must preserve Boss combat over mythic discovery")
     require(overlap.get("lower_priority_action") in {"defer", "overlay_stinger", "expire"},
             "overlap_policy.lower_priority_action must be explicit")
     require(overlap.get("revalidate_before_resume") is True,
@@ -117,7 +183,16 @@ def audit(data):
         require(accessibility.get(field) is True, f"accessibility.{field} must be true")
 
     budgets = data.get("platform_budgets", {})
-    for platform in ("pc", "mobile"):
+    platforms = data.get("target_platforms", list(budgets))
+    if "target_platforms" not in data:
+        warnings.append("target_platforms omitted; budget keys are legacy declarations, not platform approval")
+    require(isinstance(platforms, list) and bool(platforms)
+            and all(isinstance(p, str) and p.strip() for p in platforms),
+            "target_platforms must be a nonempty string list")
+    if not isinstance(platforms, list) or not all(isinstance(p, str) for p in platforms):
+        platforms = []
+    require(len(platforms) == len(set(platforms)), "duplicate target_platforms")
+    for platform in platforms:
         budget = budgets.get(platform, {})
         require(bool(budget), f"platform_budgets.{platform} is required")
         require(isinstance(budget.get("max_concurrent_layers"), int)
@@ -136,7 +211,7 @@ def audit(data):
         "bosses": len(bosses),
         "regional_mythic_companions": len(pets),
         "transitions": len(transitions),
-        "platform_budgets": sum(bool(budgets.get(p)) for p in ("pc", "mobile")),
+        "platform_budgets": sum(bool(budgets.get(p)) for p in set(platforms)),
     }
     return errors, warnings, summary
 
@@ -165,3 +240,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

@@ -6,12 +6,23 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
+      - name: Install schema validation dependency
+        run: python -m pip install -r requirements-dev.txt
+      - name: Require schema validator
+        run: python -c "from jsonschema import Draft202012Validator"
+      - name: Audit distribution
+        run: python scripts/repo_audit.py
       - name: Compile Python
         run: python -m compileall -q scripts
       - name: Unit tests
@@ -28,3 +39,22 @@ jobs:
         run: python scripts/project_profile_audit.py --kind technology --input examples/technology/technology-profile.sample.json
       - name: Audit scope baseline example
         run: python scripts/project_profile_audit.py --kind scope --input examples/scope/scope-baseline.sample.json
+      - name: Replay historical baseline evidence
+        run: python scripts/skill_eval.py verify --run evals/runs/baseline --judgments evals/runs/baseline/judgments.json --expected evals/runs/baseline/report.json
+      - name: Replay initial candidate evidence
+        run: python scripts/skill_eval.py verify --run evals/runs/candidate --judgments evals/runs/candidate/judgments.json --expected evals/runs/candidate/report.json
+      - name: Replay historical v5.7 release
+        run: python scripts/skill_eval.py verify --run evals/runs/final --judgments evals/runs/final/judgments.json --expected evals/runs/final/report.json
+      - name: Replay initial v5.8 diagnostic failures
+        run: python scripts/skill_eval.py verify --run evals/runs/v5.8.0 --judgments evals/runs/v5.8.0/judgments.json --expected evals/runs/v5.8.0/report.json
+      - name: Replay full v5.8 run with retained timing failure
+        run: python scripts/skill_eval.py verify --run evals/runs/v5.8.0-final --judgments evals/runs/v5.8.0-final/judgments.json --expected evals/runs/v5.8.0-final/report.json
+      - name: Replay document hygiene forward artifacts
+        run: python evals/document-hygiene/replay.py
+      - name: Verify composite release artifact lineage
+        run: python evals/replay_release_origins.py
+      - name: Require release quality gates
+        run: python scripts/skill_eval.py score --run evals/runs/v5.8.0-release --judgments evals/runs/v5.8.0-release/judgments.json --report .eval-work/ci-report.json
+      - name: Verify evaluated release fingerprint
+        run: python scripts/skill_eval.py verify --run evals/runs/v5.8.0-release --judgments evals/runs/v5.8.0-release/judgments.json --expected evals/runs/v5.8.0-release/report.json --skill-root .
+

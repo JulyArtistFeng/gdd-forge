@@ -79,3 +79,4 @@ Combat NPCs must not all become “same three skills, different stats.” A low-
 - The player can explain the key difference between nearest-sibling enemies after an encounter.
 
 Machine audits detect missing fields and exact collisions. Paper combat and playtests are still required to establish whether the AI feels fair, legible and interesting.
+

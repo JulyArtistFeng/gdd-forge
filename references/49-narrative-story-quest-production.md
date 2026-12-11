@@ -83,3 +83,4 @@ Automated checks can verify IDs, graph references, required beats, localization 
 - Does the story still make sense if dialogue is skipped or read out of order?
 
 Do not claim “industry standard” based on document length. Use editorial review, chapter playtests and player comprehension evidence.
+

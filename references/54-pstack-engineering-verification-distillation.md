@@ -69,3 +69,4 @@ Do not force formal methods onto simple, local behavior. A transition table and 
 PStack's standalone mirror documents cross-harness installation and a set of 22 task playbooks and 24 principles at this snapshot. Its routing skill also contains harness-specific assumptions, model names, subagent types, paths and repository tools. GDD Forge adopts the underlying engineering methods only. It does not assume a specific agent, model, CLI, IDE, plugin, subagent interface or version-control client.
 
 See reference 55 for the task-routing adaptation. Verify actual available capabilities at execution time and fall back to sequential work when delegation or tooling is unavailable.
+

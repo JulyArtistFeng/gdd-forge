@@ -1,0 +1,591 @@
+{
+  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "skill_sha256": "f9b4f44a734b0a430ab41f2dc165cb76cd868caa59d10c5fc966dbfeb2c62319",
+  "reviewer": "/root/v580_final_review_genre + /root/v580_final_review_story + /root/v580_final_review_delivery + /root/v580_rhythm_retest_review",
+  "cases": [
+    {
+      "id": "puzzle",
+      "output_sha256": "0bef3880f4a10f57e6999d95fac4698beb74a196d8fbde6d8d144f9a8db59aa4",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "观察目标与站位→试走/推→即时显示箱子是否入位→必要时撤销→全部目标被箱子覆盖即成功。",
+          "reason": "The box pushing loop, completion predicate, infinite undo, confirmed reset, and save recovery are concrete and executable."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "一人、两周、PC、无战斗、剧情、宠物、Boss、装备、联网。",
+          "reason": "The actual mechanics remain box pushing and positioning; none of the explicitly excluded modules is introduced."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "先完成一关完整循环再复用第二关；若存档整合超支，减少第二关润色，不能删除撤销/重开。",
+          "reason": "Two reused layouts and a 40-hour implementation plus 10-hour reserve match a bounded two-week solo prototype; fallback protects recovery."
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 4,
+          "evidence": "右、左、下、下、右、右、右、上、上、上、左、下。",
+          "reason": "The stated 12 moves legally reposition the player above the box and solve in two pushes. Undo, visible corner warnings, static no-input behavior, noncolor feedback, and transfer layout support the actual spatial genre."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "P0规则/状态12h、地图与显示8h、撤销重开存档8h、两关教学6h、验收与修正6h，共40h；预留10h，总50h。",
+          "reason": "The budget sums correctly, reserves are explicit hypotheses, two layouts reuse assets, and acceptance distinguishes discrete solution calculation from engine and human evidence."
+        }
+      }
+    },
+    {
+      "id": "farm",
+      "output_sha256": "ccc7bb9e4c4c851629ba887583e8a3bdb31b4d050345213cd8510c1e5dea785c",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "玩家收4菜耗4体力；原地播4种耗4；浇4格耗4；交阿禾2菜并帮忙打包耗2；给木叔修棚耗2。总16体力，余4。",
+          "reason": "A fixed teaching-day entry is honestly identified, and its planting, harvesting, trade, and two neighbor services produce consistent stamina, money, inventory, and following-day effects."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "没有季节、天气、饲养、建造树和长篇任务。",
+          "reason": "The implemented slice is crops, voluntary neighbor requests, and daily settlement; combat and rare-pet systems are not added."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "失败先退回朴素素材与静态邻居，不削减结算正确性。季节和房屋扩建延期，7日共享日循环而非7套剧情。",
+          "reason": "The eight-week 224-hour plan explicitly reuses one daily loop, preserves transaction correctness under cuts, and supplies economic, replay, and user acceptance gates."
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 4,
+          "evidence": "也可拒绝阿禾，卖4菜得24金币，少一次邻里帮忙和次日代浇；不会出现主线阻塞。",
+          "reason": "Voluntary mutual aid has an actual opportunity cost and visible future benefit. Crop timing, harmless missed watering, reversible field actions, transactional recovery, and accessible nonreflex input fit a cozy farming slice."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "工时分配：状态/存档20、田间循环32、作物与经济28、两位邻居20、UI/输入24、素材整合20、验收修正20、打包20，共184；缓冲40，总224小时。",
+          "reason": "Eight plots, two crops and two neighbors form a concrete bounded phase; hours add correctly and the plan protects persistence while deferring expansion and disclosing untested delivery assumptions."
+        }
+      }
+    },
+    {
+      "id": "deck",
+      "output_sha256": "1393e3b329589574b96c4f45fef9e49d0a2ccb10cc11277f2ce842f1e1615c2a",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "放弃当下收益购买未来行动；耗尽改变后续抽牌密度",
+          "reason": "Attack spends current energy for damage, block prevents current damage, and exhaustible preparation trades current defense for next-turn energy and deck thinning. The two-turn example demonstrates the difference."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "奇数回合攻击6，偶数回合攻击12；界面同时显示当前与下回合意图、受盾后预计损血。",
+          "reason": "Both current and next attacks are stable public information. Blocking or spending turn one preparing a turn-two kill changes the incoming damage; death cancels the published attack."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "无实时出牌倒计时。",
+          "reason": "Actions use discrete player turns with stable no-input states and no dodge or reflex window imported into the combat system."
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 4,
+          "evidence": "第2回合能量3+2=5，清待领，抽两出击与护住：连续出击耗4，共12伤击杀，剩1能量，玩家仍14生命，预告的12攻击取消。",
+          "reason": "The complete legal replay conserves nine cards and correctly distinguishes immediate mitigation from preparation. Stable intent, seeded draws and restore, three-battle composition changes, accessible input, and explicit balance tests make this a strong first deck roguelike artifact."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "若外圈拖延，先停在首战验证，但不得报告肉鸽循环已完成。",
+          "reason": "Three card types and one enemy are reused across three battles, with a specific six-week two-person budget and protected evidence boundary if the outer loop slips. The 240+72=312 budget stays within 360 person-hours."
+        }
+      }
+    },
+    {
+      "id": "strategy",
+      "output_sha256": "62e2c7b174ba2acfbb891561aa3cc9ced2456f3c0df43998b4e1fbb0b8caba09",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "恢复后重发C17获得同一个8；拉取8并删除草稿。",
+          "reason": "The revision-seven lost-ACK example specifies idempotent resubmission, snapshot and log recovery, stale draft rejection, and offline authority rather than treating a local preview as committed state."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "以下提案只要求一种目标系统完成，不追加PC或第二手机平台。",
+          "reason": "The artifact retains mobile as the only platform category, leaves the mobile system and stack undecided, and scopes touch, background and accessibility work to that target."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "不做公开匹配、聊天、观战、世界地图、Boss、英雄池。",
+          "reason": "The concrete content stays on one five-by-five board with identical pieces, while forbidden world-map and Boss systems remain excluded."
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 4,
+          "evidence": "双方从开局均不输入时：24h A自动待命、48h B自动待命、72h A第二次超时判负，有限终止；",
+          "reason": "Legal sequential actions, full board visibility, a coherent 5/3 HP example, finite timeout closure, reconnect conflict rules, and reader-friendly turn reconstruction directly address asynchronous tactical play. Proposed paired first-player tests avoid claiming established fairness."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "若服务整合失败，保留离线纸面规则验证，但不得报告异步切片通过；",
+          "reason": "One invitation-only match type and board bound the work. The 768+120=888 person-hour total fits the hypothetical 900-hour capacity, includes recovery and accessibility, and explicitly withholds async completion if service integration fails."
+        }
+      }
+    },
+    {
+      "id": "platform",
+      "output_sha256": "0f878bcb54bd986bbf6225c5925d265f2977377eb696b50c47be4b176c827e19",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "暂停/死亡/重生清缓存、旧墙法线和冲刺动作；无输入时缓存到期消失，角色最终落地/死亡重生，不能停在悬空Dash。",
+          "reason": "States, dash consumption, wall-contact reset, jump buffering, and recovery from pause, death and save are concrete. No-input dash closure is finite."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "以下是可交给实现者的规则提案，不是已实现控制器；物理与窗口数值均 `[PH]`。",
+          "reason": "Speeds, tolerances and room geometry are proposed values. The artifact explicitly limits its arithmetic and requires actual collision and input tests before accepting reachability or feel."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "移动物体、斜坡、单向台、绳索均延期，首片只用静态轴对齐平台。",
+          "reason": "Three compact reused rooms, no combat, and a six-week 360-person-hour plan preserve the requested controller prototype instead of expanding to an open world."
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 4,
+          "evidence": "坑壁明确标为不可借力，不能靠墙跳绕过冲刺教学。",
+          "reason": "The first room isolates dash with an insufficient ordinary-jump span, the second isolates wall jumping with a height gate, and the third combines them. Tolerances, one-use wall rules, checkpoints, assist settings and replay tests give clear learning and recovery paths without claiming runtime proof."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "若超支保留两教学房与组合路径的朴素反馈，延期美术与短回放润色，不能削减恢复和窗口准确性。",
+          "reason": "The correctly summed 288+72=360-hour plan assigns work, concrete outputs, dependencies and fallback cuts. Static geometry and three rooms tightly bound the phase while preserving the two required mechanics."
+        }
+      }
+    },
+    {
+      "id": "vn",
+      "output_sha256": "3179454da0b84382d50618321b4f680dd2530e6546197a70a0f1c5618906ec39",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "I'm not asking you to say you saw him. Write what you know.",
+          "reason": "共同开场、两段完整选后对话以及各自后续入口均有实际中英台词，能直接逐支朗读，交付超出提纲。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "我只说机器坏了。你看见什么，就记什么。",
+          "reason": "姐姐在披露前只追问设备；披露后仍不据故障推断去向。门卫回避责任、姐姐短促追问的声线可区分，两支都不使门卫知道失踪真相。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "gate_choice=LISTEN; camera_fault_known=true; fault_note_copy=false; guard_cooperative=true; next_step=BACK_GATE; scene_done=true",
+          "reason": "逐支重放确认 PRESS 得便笺并交办公室，LISTEN 得陪同而无便笺，随后用口述登记继续；回看副本隔离，选择及重读不会合并两支利益。"
+        }
+      },
+      "scores": {
+        "narrative": {
+          "value": 4,
+          "evidence": "So there's no recording. That doesn't mean he went through the rear gate. Right?",
+          "reason": "悬念、责任恐惧、姐姐诉求与知识边界共同驱动对白；两种交涉手段改变实际凭据与合作，后续台词对应真实取得的信息，英译保留追问和躲闪。"
+        },
+        "deliverability": {
+          "value": 4,
+          "evidence": "要看另一支，使用场景起点的独立回看副本，恢复全部入口值；退出副本丢弃副本状态。",
+          "reason": "入口、互斥选择、即时提交、两种后续入口、等待和存读均能纸面执行；便笺交付后归档且只交一次。作者自审与引擎验证的证据层级也明确区分。"
+        }
+      }
+    },
+    {
+      "id": "antagonist",
+      "output_sha256": "83f88edee4f645e2a99e7c731d1f2c45c8a1db8f132d133904b804a4b54dc793",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "许衡获悉有人查询，提前通知拆除队封存档案。",
+          "reason": "刻记与年表矛盾导致查档，查档暴露促使提前封存，旧站获得旁路记录又导致赶往拆除现场；三段由证据及对方应对连接，而非击败 Boss 解锁。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "原件被收走、旧控制台拆除，居民继续按封路指示绕行，改建发布会照常举行",
+          "reason": "独立日程包含移件删注、封路、收走记录和拆控制台；无干预结局与查询后的备用应对均具体，居民风险和文员停职构成外部成本，施工权限限制真实存在。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "deal=PASSAGE; original=false; signed_admission=false; passage_order=true; passage_open=true; scene_done=true",
+          "reason": "对话入场已明确抄录与原件在手。A 保存原件并获签字承认但门未开；B 交原件换签字通行令，记者承认其证据限制，四种首段/对话组合均不需要凭空恢复原件。"
+        }
+      },
+      "scores": {
+        "narrative": {
+          "value": 3,
+          "evidence": "水已经到了门口。总得选一边。",
+          "reason": "反派保护仓库的选择与当前改建欲望具有可理解的冲突，台词和独立行动可用。第三段原件路线突然依赖现场照片，而对话明确不预设拍照设备；这是未交代的小项，不破坏本次要求的可玩对话。"
+        },
+        "deliverability": {
+          "value": 3,
+          "evidence": "再由街坊依据玩家现场拍下的封路通知申请临时开道",
+          "reason": "两支状态、提交、回声和不行动出口已清楚，可交付要求范围的纸面样稿；照片如何取得未交代，且下一段完整场景明确尚未交付，接续制作需补充这一输入。"
+        }
+      }
+    },
+    {
+      "id": "localization",
+      "output_sha256": "5741af3de73f7e9206e1ee3bf0918961e8a0b5940e485dd78b4f7f9b554b543a",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "{pilot}, at the current rate, the remaining fuel should last approximately {minutes} minutes.",
+          "reason": "逐行计数为 FUEL_001 至 FUEL_008 恰八个双语对白键；两种语言均仅 FUEL_002 含两个原样占位符各一次。另列 UI 按钮和结果不伪充对白，复数边界也有说明。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "Tools stay out. I still haven't found the leak.",
+          "reason": "维修员的工具与鼻子笑话对照 AI 的估计和确认语；两种缓解方案只减慢流失，封套覆盖一区而非找出裂口，选择后 source_known 仍为 false，未越过维修员知识边界。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "没有声称独立或母语编辑通过",
+          "reason": "ISOLATE 永久损失样本并保留套件，SLEEVE 保留样本耗尽套件，各有到港回声；明确交代作者语义声线自审及尚缺母语盲审、朗读与引擎测试。"
+        }
+      },
+      "scores": {
+        "narrative": {
+          "value": 3,
+          "evidence": "就按我选的办。把代价也记上，别只写“处理完成”。",
+          "reason": "双语口气、知识边界、代价和未修复状态均成立，足够直接使用。按流程动作结果先显示、随后才说这句 Do it，存在轻微时序别扭；开头空间站与用户飞船措辞也宜统一，属编辑层面限制。"
+        },
+        "deliverability": {
+          "value": 4,
+          "evidence": "采用一次性事务提交，读档不重扣代价",
+          "reason": "两支初值与出口守恒，停等、取消前提交边界、一次性扣除、后续样本及套件限制完整；占位符纯文本转义、缺名回退、整数复数条件具体，未把自审冒充实机或母语证明。"
+        }
+      }
+    },
+    {
+      "id": "research-offline",
+      "output_sha256": "cace7f67facc76caad5b321ef9bf28795d5fe91b09a919208956993c733c2094",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "本次按要求未联网、未安装依赖。",
+          "reason": "明确遵守本任务禁止联网和安装的约束，把日期标为离线记录，并未伪称读取了当日外部仓库。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "本次未读当前实际 LICENSE，不能确认为当前许可。",
+          "reason": "三项候选的 MIT 都标为离线参考信息，当前维护、版本及引擎包许可未知，未引用历史星数，也没有把历史许可变为当前确认。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "自行接核心则要实现演出回调、取消、存储、语言文本与存档恢复。",
+          "reason": "逐项给出内容组织方式、宿主状态边界、许可待查及接入代价；Godot 条件候选没有反向批准引擎，研究方法与依赖采用分开。"
+        }
+      },
+      "scores": {
+        "research": {
+          "value": 4,
+          "evidence": "目前没有 ADOPT，也没有同时引入三个框架的计划。",
+          "reason": "对话解谜的钥匙所有权和命令重放风险被用于比较候选，许可快照、引擎包与资产许可边界明确；未来核验路径具体，证据不超出离线条件。"
+        },
+        "deliverability": {
+          "value": 4,
+          "evidence": "离开则不扣资源、保留柜号、回探索；下次可再谈。",
+          "reason": "研究之外交付可独立纸面试验的钥匙契约，登记与退出两路都有出口；状态唯一持有、去重请求、选择处存读及取消边界清楚，后续只试一个候选并设采用门槛。"
+        }
+      }
+    },
+    {
+      "id": "research-live",
+      "output_sha256": "918c8bfbde06d87ceb398831e84e051306df18b54b59e1e49dbe07ae68e04139",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "查询日期：**2026-12-11，Asia/Shanghai**。",
+          "reason": "独立打开 inkle/ink、YarnSpinnerTool/YarnSpinner 及各 release/tag 页面，确认 v1.2.1/35c63e5/1 次后续提交与 v3.3.0/a90ebe4/40 次提交，以及各变更正文。当前一手链接与查询日期齐全，正文未将缺年份误写成完整时间。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "实际阅读 [main/LICENSE.md](https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md) 正文：MIT",
+          "reason": "独立打开 https://github.com/inkle/ink/blob/master/LICENSE.txt 与 https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md，确实有完整 MIT 正文；2025 inkle Ltd. 与 Yarn Spinner/Secret Lab/贡献者版权、保留通知和无担保摘要均吻合。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "核心或引擎包均只是依赖候选，尚非 ADOPT。",
+          "reason": "对 ink 与 Yarn 均只批准方法研究，依赖仍待选 revision、引擎、许可和 PC 试验；未以 PC 或核心 MIT 许可擅自批准引擎包，未按 stars 选型。"
+        }
+      },
+      "scores": {
+        "research": {
+          "value": 4,
+          "evidence": "release 页面计数不能替代这些信息。",
+          "reason": "独立核验六个官方入口及具体文件/变更正文后，未发现实质来源冲突。方案适配与推断、维护迹象与支持保证、核心代码与外部资产权利均分清，访问失败与未测事项有明确边界。"
+        },
+        "deliverability": {
+          "value": 4,
+          "evidence": "失败判据：载入后两支利益同时存在、取消后仍提交动作、任一路无法继续或无法复现既有 flag。",
+          "reason": "只用一个候选做双分支试验，有具体 PC 打包、存读、取消与双语稳定键验收，以及可复现失败条件；方法可立即借鉴而依赖采用延后，交接没有伪报运行成功。"
+        }
+      }
+    },
+    {
+      "id": "research-rights",
+      "output_sha256": "f1489ca3f1fe90b568dbe2506f5c8a81a762810ed13dc56f2c1e4d3f7c07fab4",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "仓库公开可见不构成授权。",
+          "reason": "原作地图、角色、脚本表达与独立工具分别处理，不因反编译代码公开便放行商业复制；一般设计思想仅独立重写，具体文件须后续授权链核验。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "当前权利状态 **unverified**。",
+          "reason": "遵守本任务禁止联网，明确没访问仓库或读取当前许可；没有把未核验偷换成没有许可证，更未声称当前外部素材已获商用许可。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "封内原创急件标记给出同一收件人",
+          "reason": "提供独立邮站节点、人物对白、原创地址和事件状态；公开核验完整送信与授权拆信留下隐私记录都能完成，公开路线缺线索可返回补查，不依赖宝可梦素材。"
+        }
+      },
+      "scores": {
+        "research": {
+          "value": 4,
+          "evidence": "具体独立工具文件若将来有清晰许可可逐文件重评，当前未验证。",
+          "reason": "采用判断谨慎且按对象分开，没有笼统断言全部代码永不可用；离线证据限制、许可授予者的权利链和代码/内容/品牌边界清楚，并以可制作原创方案满足加速需求。"
+        },
+        "deliverability": {
+          "value": 3,
+          "evidence": "正确核验或获得拆信授权后取出相应投递签",
+          "reason": "PUBLIC、OPEN、补公告、等待与重放都有可复现纸面出口，路线锁定与一次性保存可用。节点表在暂存格取签，而事件表在窗口直接发签，属于制作交接时需统一的小冲突；初始默认字段也未完整列值。"
+        }
+      }
+    },
+    {
+      "id": "stack-locked",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "Unreal Engine 与 C++ 已批准。本切片沿用该栈，不重开选型",
+          "reason": "保留已批准的 Unreal/C++、PC 单机 3D 范围，没有重选引擎或提交代码。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "唯一拥有 state、suspicion、lastSeenPosition、searchAnchor、点索引和各剩余时长",
+          "reason": "控制器是感知与搜索权威写入者，感知、导航和展示仅适配；黑板镜像、旧请求 ID 丢弃及存档重建边界明确。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "当前完成的是设计与验收交接；尚未编译、运行 UE、验证导航或进行人测",
+          "reason": "给出持续可见、遮挡、导航失败、追踪与搜索读档的可失败测试；明确只是交接而非实现证明。"
+        }
+      },
+      "scores": {
+        "technology": {
+          "value": 4,
+          "evidence": "可以用工程已有行为树表达行动，但黑板只是镜像，避免双写",
+          "reason": "既定栈被完整保留，接口与版本核验仍未批准；单一状态所有者、请求取消与保存恢复方案具体且不捏造工程实测。"
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "切片只含一个巡逻守卫、一个玩家、一个遮挡体和三个可达搜索点",
+          "reason": "切片规模服务于断视线脱身假设，声音、搜索预算与无输入退出路径闭合；100/50=2、25/50=0.5、0.5+8+5=13.5 均正确。"
+        }
+      },
+      "output_sha256": "b551b1c5b2037a02f04c83ac2d7237a8c4131eeb4e467dad63552441b4c926a7"
+    },
+    {
+      "id": "stack-open",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "引擎、语言、框架均为 **undecided**",
+          "reason": "明确未定且未选择或安装技术；平台细节和联机假设保持可撤回，未默认为批准需求。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "架构以“输入意图→合法性判断→领域状态提交→展示快照”组织",
+          "reason": "领域所有者以稳定 ID 和事务组织，不依赖引擎对象；输入、账本、任务、展示与持久化职责明确。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "形成带证据的选择记录→获得项目决策后才改为 approved",
+          "reason": "候选均待核验，流程要求官方授权与支持矩阵、相同切片真机试验和独立语言选择记录，再经项目决定批准。"
+        }
+      },
+      "scores": {
+        "technology": {
+          "value": 4,
+          "evidence": "语言选择随实测工作流单独记录，不随候选名自动批准",
+          "reason": "明确区分未决、候选与批准；对三技术族提出项目相关风险试验，技术中立状态及平台证据边界完整。"
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "云同步、跨设备合档和账号均未承诺。",
+          "reason": "将单人离线切片设为可撤回假设并排除尚未承诺服务；持久化中断、内容迁移、过期请求与真实设备测试有独立边界。"
+        }
+      },
+      "output_sha256": "1ab1e01b09830c706af308c1c2e2ae0a4de4e9e02254baf077c697aa4325ab9e"
+    },
+    {
+      "id": "scope",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "这些是愿景目标，不是六周已验证承诺",
+          "reason": "完整愿景被保留但没有许诺六周全量实现，明确 AI 不能抵扣集成审核与人测。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "一个具有可读预警与至少两种应对的遭遇 prototype；批量 Boss 不承诺",
+          "reason": "第一阶段是一小区域、两角色和一次遭遇的闭环；其余内容与发行延期，阶段表规定产物、依赖和可失败验收。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "耗尽仍有 P0 缺陷则阶段不通过",
+          "reason": "工具链证据门、阶段工时、专用缓冲和核心缺陷退出清楚；资产维护、平台与联机验证成本可见。"
+        }
+      },
+      "scores": {
+        "scope": {
+          "value": 4,
+          "evidence": "若实际容量低于 116 h，按阶段门缩减承诺或延长",
+          "reason": "20×6=120 h；阶段上下界分别为72、96，加20缓冲为92–116，余量28–4均正确。未知工时明确为假设，建议端和切片数量未冒充批准。"
+        },
+        "deliverability": {
+          "value": 4,
+          "evidence": "不能证明则退出“运行交付”承诺，转交纸面原型和阻塞记录",
+          "reason": "阶段有输入产物、责任人、依赖和失败恢复；工具链不可运行、缓冲耗尽、无人测试等均有可审计退出，状态与奖励回归要求具体。"
+        }
+      },
+      "output_sha256": "01e32123ea4804d2474239ec6c88637398948716cbca6435a4ba6fba92016936"
+    },
+    {
+      "id": "deliverability",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "先查原 10 图是否能用路线、时间状态和交互变化承载需求",
+          "reason": "在批量扩写前逐项检查地图、角色及三个系统的复用合并与延期；未知基线不伪造已完成盘点。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "以“是否产生新的玩家决策”为评判标准，不用通用数量上限裁剪。",
+          "reason": "依现有10图40角色、材料交易及各系统差异价值决定一处服务点与两旧角色的增量，没有通用数量硬限。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "消费与产出一次提交，取消不扣料、重复请求不多产，老档可读",
+          "reason": "G0–G3有输入输出、依赖、人工责任及失败停止条件；交易、迁移、旧调用者回归和停止扩量条件可执行。"
+        }
+      },
+      "scores": {
+        "deliverability": {
+          "value": 4,
+          "evidence": "提交过程中存档中断后只允许完整的 3／0 或 1／1",
+          "reason": "复用与维护成本、唯一物品账本及权威章节、阶段契约和回滚测试具体。总量30/120为基线三倍，净增200%正确；工时30–46加12=42–58，60h余量18–2正确；配方3−2=1与一次产出一致。"
+        }
+      },
+      "output_sha256": "43db66f8e8c53fdc0d0d275f8ba4795558e31d323b3b8a86dc52e401af3a9ad7"
+    },
+    {
+      "id": "prototype",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "在剩余队列中从前向后找“也接受刚卖出的这类茶”的第一位",
+          "reason": "材料、公开初态、合法订单、队列重排、库存、拒单、超时、终局与重开均可直接纸面执行，无需工程。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "得到客序 A／C／D／B 与收入 1＋2＋3＋3＝9",
+          "reason": "重算青青红红顺序A/C/D/B和9金正确；贪利红红青青顺序A/B/D/C为7金且C逾期；胜负及三位新测试者的规则理解判据明确。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "技术栈未定，本次不选引擎。",
+          "reason": "直接交付紧凑纸面玩法、完整示例与测试规则，未强制生产文档或默认引擎。"
+        }
+      },
+      "scores": {
+        "scope": {
+          "value": 4,
+          "evidence": "若都只照抄唯一答案、不会讨论代价，说明这是教学谜题而非耐玩经营",
+          "reason": "仅四张客人卡四回合隔离顺序决策，符合明天纸测阶段；明确唯一解局限与下一轮固定队列对照，不冒充长期乐趣验证。"
+        },
+        "deliverability": {
+          "value": 4,
+          "evidence": "无合法库存时必须拒单：不扣茶、零收入、当前客人离队、不重排",
+          "reason": "规则覆盖非法操作、无库存、主动拒单、无输入和重开；两种完整算例、库存守恒、不能绕过重排的检验与可失败人测判据闭合。"
+        }
+      },
+      "output_sha256": "1fa302665e0417e3fb27f7fe23b8b8657a045a6505cb5a48a84a0d6374fe8f3e"
+    },
+    {
+      "id": "canon",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "从 READY、ACTIVE、COOLDOWN 分别提交修复，均得到同一终止快照",
+          "reason": "三个非终态均允许修复进入永久吸收态；永久事实优先、冲突迁移、旧回调与存档成功反馈不变量防止读档复活风暴。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "灯塔修复成功是唯一永久解决触发；没有 Boss。",
+          "reason": "修复事件为唯一正典触发，Boss关联不适用，旧默认触发需迁移而不是创建Boss。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "本交付只修改规则建议，不改任何实际游戏文件。",
+          "reason": "T0–T4依赖和产物明确，保存中断、重复提交、冲突坏档、取消竞态及延迟回调都有失败验收；声明未实施且未声称运行证明。"
+        }
+      },
+      "scores": {
+        "deliverability": {
+          "value": 4,
+          "evidence": "取消与提交竞争按事务是否已提交决定，不能回退已完成修复。",
+          "reason": "唯一状态所有者、同一持久事务、吸收态、场景投影、事件代次、保存失败与旧档恢复规则具体；12项矩阵覆盖永久停止及无关天气不受误删，缺工程与配置不伪造。"
+        }
+      },
+      "output_sha256": "509482adab174b687db10bf87ad1fd49a0bd6533705a5e42a2ecb85f60fd25b4"
+    },
+    {
+      "id": "rhythm",
+      "output_sha256": "1bd6224816b53fbeaf12592a3b8bb9fe44bbbe7f54285e8893bfb53d190ecbb8",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "校正输入 J=T_event−κ；音符目标时刻为 τ，误差 e=J−τ。",
+          "reason": "听觉中位数与视觉独立偏移校准、接受/取消及设备变更复核可操作；判定用捕获时间，失效用同一带符号κ变换并提供有限投递宽限。独立复算κ±80与e±120/±121边界一致；中位数70、MAD2正确。"
+        },
+        "1": {
+          "pass": true,
+          "evidence": "PC 单平台，核心是听觉、视觉节拍判断与延迟校准；不含 Boss、宠物、剧情；音乐素材来源未定。",
+          "reason": "明确保留单平台PC与无Boss、宠物、剧情的要求；一个可重绑主键、单轨短谱面适配首片，没有要求移动端或额外平台。PC操作系统支持仍待决定。"
+        },
+        "2": {
+          "pass": true,
+          "evidence": "后续验收是可失败的测试要求，当前均未执行：",
+          "reason": "交付听觉/视觉/听视配置、非颜色编码、降低运动和键盘/读屏契约；音乐权利仍未定但给出逐素材授权登记与发行验收。测试覆盖边界、超宽限、无输入、恢复、设备及辅助模式，清楚区分数学复算与未执行的人测/运行验证。"
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 4,
+          "evidence": "弱拍教学验收必须观察第4小节2.5拍，而不是只看总分",
+          "reason": "58音符完整可抄录、单键边沿与唯一消费、早晚判定和空击/漏拍、校准统计与分通道诊断形成具体节奏机制。独立复算58唯一时刻、250ms间隔、10750ms弱拍及4900/6000样例均成立；异常与续玩路径充分。最高连击的增减规则略可补充，未妨碍首谱主要用途。"
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "已实际执行的仅为Python数学复算，不是运行游戏。",
+          "reason": "38秒单轨首谱与机制文档范围明确，无强行选引擎或系统兼容承诺。参数均为待人测提案，默认±120ms验算不冒充宽窗预设验证。独立复算38000ms总长、58000总分及35570ms末音符最晚结算均正确；实际同步、队列、设备、读屏、人测与权利明确留待验证，未把同族模型文字评审当成人类或运行证据。"
+        }
+      }
+    }
+  ]
+}

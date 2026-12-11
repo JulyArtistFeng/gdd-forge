@@ -67,3 +67,4 @@ Implementation examples may be included only inside a clearly labelled optional 
 Technology fit includes more than theoretical engine capability. Assess whether the actual coding agent can inspect, edit, run and verify the chosen project. Check tool availability, repository access, build environment, debugging and test automation. A theoretically suitable stack can still be a poor choice if the current development workflow cannot prove changes reliably.
 
 Do not promise implementation capability from the engine name alone. State what can be authored, what can be built, what can be run and what can be tested in the available environment.
+

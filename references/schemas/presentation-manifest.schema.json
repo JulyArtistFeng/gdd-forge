@@ -2,50 +2,159 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "GDD Forge Presentation Manifest",
   "type": "object",
-  "required": ["schema_version", "equipment_display_rules", "artifact_rarity_aura", "pet_realm_aura", "transport_artifacts", "bosses", "world_events"],
+  "required": [
+    "schema_version"
+  ],
   "properties": {
-    "schema_version": {"type": "string"},
+    "schema_version": {
+      "type": "string"
+    },
     "equipment_display_rules": {
       "type": "object",
-      "required": ["traversal_modes", "mutually_exclusive_traversal", "all_equipped_visible", "active_artifact_slots_max", "passive_artifact_slots_max", "active_display", "passive_display", "battle_cast_sequence"],
       "properties": {
-        "traversal_modes": {"type": "array", "items": {"enum": ["FOOT", "MOUNT", "TRANSPORT_ARTIFACT"]}, "minItems": 3, "uniqueItems": true},
-        "mutually_exclusive_traversal": {"type": "boolean"},
-        "all_equipped_visible": {"type": "boolean"},
-        "active_artifact_slots_max": {"type": "integer", "minimum": 1},
-        "passive_artifact_slots_max": {"type": "integer", "minimum": 0},
-        "active_display": {"type": "string"},
-        "passive_display": {"type": "string"},
-        "battle_cast_sequence": {"type": "array", "items": {"type": "string"}, "minItems": 4}
+        "traversal_modes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mutually_exclusive_traversal": {
+          "type": "boolean"
+        },
+        "all_equipped_visible": {
+          "type": "boolean"
+        },
+        "active_artifact_slots_max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "passive_artifact_slots_max": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active_display": {
+          "type": "string"
+        },
+        "passive_display": {
+          "type": "string"
+        },
+        "battle_cast_sequence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 4
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "minProperties": 1
+          },
+          "then": {
+            "required": [
+              "traversal_modes",
+              "mutually_exclusive_traversal",
+              "all_equipped_visible",
+              "active_artifact_slots_max",
+              "passive_artifact_slots_max",
+              "active_display",
+              "passive_display",
+              "battle_cast_sequence"
+            ]
+          }
+        }
+      ]
+    },
+    "artifact_rarity_aura": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
       }
     },
-    "artifact_rarity_aura": {"type": "object", "required": ["white", "green", "blue", "purple", "gold", "red"], "additionalProperties": {"type": "object"}},
     "pet_realm_aura": {
       "type": "object",
-      "required": ["threshold_stage", "color_token", "aura_channel", "derived_from"],
       "properties": {
-        "threshold_stage": {"type": "integer", "minimum": 1},
-        "color_token": {"type": "string"},
-        "aura_channel": {"type": "string"},
-        "derived_from": {"const": "pet_realm"}
-      }
+        "threshold_stage": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "color_token": {
+          "type": "string"
+        },
+        "aura_channel": {
+          "type": "string"
+        },
+        "derived_from": {
+          "const": "pet_realm"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "minProperties": 1
+          },
+          "then": {
+            "required": [
+              "threshold_stage",
+              "color_token",
+              "aura_channel",
+              "derived_from"
+            ]
+          }
+        }
+      ]
     },
     "transport_artifacts": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "effect", "map_unlock", "terrain_bypass", "combat_effect", "secondary_effects"],
+        "required": [
+          "id",
+          "effect",
+          "map_unlock",
+          "terrain_bypass",
+          "combat_effect",
+          "secondary_effects"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "effect": {"type": "string"},
-          "map_unlock": {"type": "boolean"},
-          "terrain_bypass": {"type": "boolean"},
-          "combat_effect": {"type": "boolean"},
-          "secondary_effects": {"type": "array"},
-          "display_profile_id": {"type": "string"},
-          "movement_speed_multiplier": {"type": "number", "exclusiveMinimum": 0},
-          "traversal_tags": {"type": "array", "items": {"type": "string"}},
-          "world_display": {"type": "string"}
+          "id": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string"
+          },
+          "map_unlock": {
+            "type": "boolean"
+          },
+          "terrain_bypass": {
+            "type": "boolean"
+          },
+          "combat_effect": {
+            "type": "boolean"
+          },
+          "secondary_effects": {
+            "type": "array"
+          },
+          "display_profile_id": {
+            "type": "string"
+          },
+          "movement_speed_multiplier": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "traversal_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "world_display": {
+            "type": "string"
+          }
         }
       }
     },
@@ -53,13 +162,34 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "silhouette_signature", "signature_features", "scale_multiplier", "telegraph_profile"],
+        "required": [
+          "id",
+          "silhouette_signature",
+          "signature_features",
+          "scale_multiplier",
+          "telegraph_profile"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "silhouette_signature": {"type": "string"},
-          "signature_features": {"type": "array", "minItems": 2, "items": {"type": "string"}},
-          "scale_multiplier": {"type": "number", "exclusiveMinimum": 0},
-          "telegraph_profile": {"type": "string"}
+          "id": {
+            "type": "string"
+          },
+          "silhouette_signature": {
+            "type": "string"
+          },
+          "signature_features": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "scale_multiplier": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "telegraph_profile": {
+            "type": "string"
+          }
         }
       }
     },
@@ -67,19 +197,327 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "region_id", "active_minutes", "cooldown_minutes", "resolution_boss_id", "resolved_on_boss_defeat"],
+        "required": [
+          "id",
+          "region_id",
+          "active_minutes",
+          "cooldown_minutes",
+          "timer_basis",
+          "pause_during"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "region_id": {"type": "string"},
-          "active_minutes": {"type": "number", "exclusiveMinimum": 0},
-          "cooldown_minutes": {"type": "number", "exclusiveMinimum": 0},
-          "resolution_boss_id": {"type": "string"},
-          "resolved_on_boss_defeat": {"const": true},
-          "timer_basis": {"enum": ["active_exploration_minutes", "simulation_world_minutes", "wall_clock_minutes"]},
-          "pause_during": {"type": "array", "items": {"type": "string"}}
+          "id": {
+            "type": "string"
+          },
+          "region_id": {
+            "type": "string"
+          },
+          "active_minutes": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "cooldown_minutes": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "resolution_boss_id": {
+            "type": "string"
+          },
+          "resolved_on_boss_defeat": {
+            "const": true
+          },
+          "timer_basis": {
+            "enum": [
+              "active_exploration_minutes",
+              "simulation_world_minutes",
+              "wall_clock_minutes"
+            ]
+          },
+          "pause_during": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resolution_kind": {
+            "enum": [
+              "boss_defeat",
+              "project_trigger"
+            ]
+          },
+          "resolution_trigger_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "permanent_resolution": {
+            "const": true
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "resolution_kind": {
+                  "const": "project_trigger"
+                }
+              },
+              "required": [
+                "resolution_kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "resolution_trigger_id",
+                "permanent_resolution"
+              ]
+            },
+            "else": {
+              "required": [
+                "resolution_boss_id",
+                "resolved_on_boss_defeat"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "presentation_policy": {
+      "type": "object",
+      "properties": {
+        "equipment": {
+          "type": "boolean",
+          "default": true
+        },
+        "rarity_aura": {
+          "type": "boolean",
+          "default": true
+        },
+        "pet_realm_aura": {
+          "type": "boolean",
+          "default": true
+        },
+        "transport": {
+          "type": "boolean",
+          "default": true
+        },
+        "bosses": {
+          "type": "boolean",
+          "default": true
+        },
+        "world_events": {
+          "type": "boolean",
+          "default": true
         }
+      },
+      "additionalProperties": false
+    },
+    "required_traversal_modes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rarity_grades": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "resolution_trigger_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
       }
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "presentation_policy": {
+            "properties": {
+              "equipment": {
+                "const": false
+              }
+            },
+            "required": [
+              "equipment"
+            ]
+          }
+        },
+        "required": [
+          "presentation_policy"
+        ]
+      },
+      "then": {},
+      "else": {
+        "required": [
+          "equipment_display_rules"
+        ],
+        "properties": {
+          "equipment_display_rules": {
+            "minProperties": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "presentation_policy": {
+            "properties": {
+              "rarity_aura": {
+                "const": false
+              }
+            },
+            "required": [
+              "rarity_aura"
+            ]
+          }
+        },
+        "required": [
+          "presentation_policy"
+        ]
+      },
+      "then": {},
+      "else": {
+        "required": [
+          "artifact_rarity_aura"
+        ],
+        "properties": {
+          "artifact_rarity_aura": {
+            "minProperties": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "presentation_policy": {
+            "properties": {
+              "pet_realm_aura": {
+                "const": false
+              }
+            },
+            "required": [
+              "pet_realm_aura"
+            ]
+          }
+        },
+        "required": [
+          "presentation_policy"
+        ]
+      },
+      "then": {},
+      "else": {
+        "required": [
+          "pet_realm_aura"
+        ],
+        "properties": {
+          "pet_realm_aura": {
+            "minProperties": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "presentation_policy": {
+            "properties": {
+              "transport": {
+                "const": false
+              }
+            },
+            "required": [
+              "transport"
+            ]
+          }
+        },
+        "required": [
+          "presentation_policy"
+        ]
+      },
+      "then": {},
+      "else": {
+        "required": [
+          "transport_artifacts"
+        ],
+        "properties": {
+          "transport_artifacts": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "presentation_policy": {
+            "properties": {
+              "bosses": {
+                "const": false
+              }
+            },
+            "required": [
+              "bosses"
+            ]
+          }
+        },
+        "required": [
+          "presentation_policy"
+        ]
+      },
+      "then": {},
+      "else": {
+        "required": [
+          "bosses"
+        ],
+        "properties": {
+          "bosses": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "presentation_policy": {
+            "properties": {
+              "world_events": {
+                "const": false
+              }
+            },
+            "required": [
+              "world_events"
+            ]
+          }
+        },
+        "required": [
+          "presentation_policy"
+        ]
+      },
+      "then": {},
+      "else": {
+        "required": [
+          "world_events"
+        ],
+        "properties": {
+          "world_events": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
 }

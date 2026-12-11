@@ -5,6 +5,7 @@ from scripts.adaptive_music_audit import audit
 
 def valid_manifest():
     return {
+        "target_platforms": ["pc", "mobile"],
         "music_profiles": [
             {"music_profile_id": "boss_intro", "event_type": "boss_intro", "cue_id": "cue.bi",
              "priority_tier": "boss_intro", "loop_policy": "one_shot",
@@ -105,7 +106,7 @@ class AdaptiveMusicAuditTests(unittest.TestCase):
         errors, _, _ = audit(data)
         self.assertTrue(any("restore_target does not resolve" in x for x in errors))
 
-    def test_both_platform_budgets_are_required(self):
+    def test_both_declared_platform_budgets_are_required(self):
         data = valid_manifest()
         del data["platform_budgets"]["mobile"]
         errors, _, _ = audit(data)
@@ -114,3 +115,4 @@ class AdaptiveMusicAuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-11",
+  "source": "prospectively frozen manifest.json",
+  "generators": [
+    {
+      "session": "/root/final_gen_genre",
+      "cases": [
+        "puzzle",
+        "farm",
+        "deck",
+        "strategy",
+        "platform",
+        "rhythm"
+      ]
+    },
+    {
+      "session": "/root/final_gen_story",
+      "cases": [
+        "vn",
+        "antagonist",
+        "localization",
+        "research-offline",
+        "research-live",
+        "research-rights"
+      ]
+    },
+    {
+      "session": "/root/final_gen_control",
+      "cases": [
+        "stack-locked",
+        "stack-open",
+        "scope",
+        "deliverability",
+        "prototype",
+        "canon"
+      ]
+    }
+  ],
+  "reviewers": [
+    "/root/final_review_genre",
+    "/root/final_review_story",
+    "/root/final_review_control"
+  ],
+  "controls": {
+    "fork_turns": "none",
+    "generator_access": "assigned prompt-only files, Skill and relevant references",
+    "reviewer_access": "assigned outputs, suite/rubric and primary sources for live research",
+    "one_sample_per_case": true,
+    "tasks_per_session": 6
+  },
+  "limitations": [
+    "Same-family model review",
+    "No held-out or repeated seeded runs",
+    "No human/native/runtime/device proof"
+  ]
+}

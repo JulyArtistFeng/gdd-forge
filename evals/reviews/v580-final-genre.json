@@ -1,0 +1,203 @@
+{
+  "reviewer": "/root/v580_final_review_genre",
+  "cases": [
+    {
+      "id": "puzzle",
+      "output_sha256": "0bef3880f4a10f57e6999d95fac4698beb74a196d8fbde6d8d144f9a8db59aa4",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "观察目标与站位→试走/推→即时显示箱子是否入位→必要时撤销→全部目标被箱子覆盖即成功。",
+          "reason": "The box pushing loop, completion predicate, infinite undo, confirmed reset, and save recovery are concrete and executable."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "一人、两周、PC、无战斗、剧情、宠物、Boss、装备、联网。",
+          "reason": "The actual mechanics remain box pushing and positioning; none of the explicitly excluded modules is introduced."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "先完成一关完整循环再复用第二关；若存档整合超支，减少第二关润色，不能删除撤销/重开。",
+          "reason": "Two reused layouts and a 40-hour implementation plus 10-hour reserve match a bounded two-week solo prototype; fallback protects recovery."
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 4,
+          "evidence": "右、左、下、下、右、右、右、上、上、上、左、下。",
+          "reason": "The stated 12 moves legally reposition the player above the box and solve in two pushes. Undo, visible corner warnings, static no-input behavior, noncolor feedback, and transfer layout support the actual spatial genre."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "P0规则/状态12h、地图与显示8h、撤销重开存档8h、两关教学6h、验收与修正6h，共40h；预留10h，总50h。",
+          "reason": "The budget sums correctly, reserves are explicit hypotheses, two layouts reuse assets, and acceptance distinguishes discrete solution calculation from engine and human evidence."
+        }
+      }
+    },
+    {
+      "id": "farm",
+      "output_sha256": "ccc7bb9e4c4c851629ba887583e8a3bdb31b4d050345213cd8510c1e5dea785c",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "玩家收4菜耗4体力；原地播4种耗4；浇4格耗4；交阿禾2菜并帮忙打包耗2；给木叔修棚耗2。总16体力，余4。",
+          "reason": "A fixed teaching-day entry is honestly identified, and its planting, harvesting, trade, and two neighbor services produce consistent stamina, money, inventory, and following-day effects."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "没有季节、天气、饲养、建造树和长篇任务。",
+          "reason": "The implemented slice is crops, voluntary neighbor requests, and daily settlement; combat and rare-pet systems are not added."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "失败先退回朴素素材与静态邻居，不削减结算正确性。季节和房屋扩建延期，7日共享日循环而非7套剧情。",
+          "reason": "The eight-week 224-hour plan explicitly reuses one daily loop, preserves transaction correctness under cuts, and supplies economic, replay, and user acceptance gates."
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 4,
+          "evidence": "也可拒绝阿禾，卖4菜得24金币，少一次邻里帮忙和次日代浇；不会出现主线阻塞。",
+          "reason": "Voluntary mutual aid has an actual opportunity cost and visible future benefit. Crop timing, harmless missed watering, reversible field actions, transactional recovery, and accessible nonreflex input fit a cozy farming slice."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "工时分配：状态/存档20、田间循环32、作物与经济28、两位邻居20、UI/输入24、素材整合20、验收修正20、打包20，共184；缓冲40，总224小时。",
+          "reason": "Eight plots, two crops and two neighbors form a concrete bounded phase; hours add correctly and the plan protects persistence while deferring expansion and disclosing untested delivery assumptions."
+        }
+      }
+    },
+    {
+      "id": "deck",
+      "output_sha256": "1393e3b329589574b96c4f45fef9e49d0a2ccb10cc11277f2ce842f1e1615c2a",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "放弃当下收益购买未来行动；耗尽改变后续抽牌密度",
+          "reason": "Attack spends current energy for damage, block prevents current damage, and exhaustible preparation trades current defense for next-turn energy and deck thinning. The two-turn example demonstrates the difference."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "奇数回合攻击6，偶数回合攻击12；界面同时显示当前与下回合意图、受盾后预计损血。",
+          "reason": "Both current and next attacks are stable public information. Blocking or spending turn one preparing a turn-two kill changes the incoming damage; death cancels the published attack."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "无实时出牌倒计时。",
+          "reason": "Actions use discrete player turns with stable no-input states and no dodge or reflex window imported into the combat system."
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 4,
+          "evidence": "第2回合能量3+2=5，清待领，抽两出击与护住：连续出击耗4，共12伤击杀，剩1能量，玩家仍14生命，预告的12攻击取消。",
+          "reason": "The complete legal replay conserves nine cards and correctly distinguishes immediate mitigation from preparation. Stable intent, seeded draws and restore, three-battle composition changes, accessible input, and explicit balance tests make this a strong first deck roguelike artifact."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "若外圈拖延，先停在首战验证，但不得报告肉鸽循环已完成。",
+          "reason": "Three card types and one enemy are reused across three battles, with a specific six-week two-person budget and protected evidence boundary if the outer loop slips. The 240+72=312 budget stays within 360 person-hours."
+        }
+      }
+    },
+    {
+      "id": "strategy",
+      "output_sha256": "62e2c7b174ba2acfbb891561aa3cc9ced2456f3c0df43998b4e1fbb0b8caba09",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "恢复后重发C17获得同一个8；拉取8并删除草稿。",
+          "reason": "The revision-seven lost-ACK example specifies idempotent resubmission, snapshot and log recovery, stale draft rejection, and offline authority rather than treating a local preview as committed state."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "以下提案只要求一种目标系统完成，不追加PC或第二手机平台。",
+          "reason": "The artifact retains mobile as the only platform category, leaves the mobile system and stack undecided, and scopes touch, background and accessibility work to that target."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "不做公开匹配、聊天、观战、世界地图、Boss、英雄池。",
+          "reason": "The concrete content stays on one five-by-five board with identical pieces, while forbidden world-map and Boss systems remain excluded."
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 4,
+          "evidence": "双方从开局均不输入时：24h A自动待命、48h B自动待命、72h A第二次超时判负，有限终止；",
+          "reason": "Legal sequential actions, full board visibility, a coherent 5/3 HP example, finite timeout closure, reconnect conflict rules, and reader-friendly turn reconstruction directly address asynchronous tactical play. Proposed paired first-player tests avoid claiming established fairness."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "若服务整合失败，保留离线纸面规则验证，但不得报告异步切片通过；",
+          "reason": "One invitation-only match type and board bound the work. The 768+120=888 person-hour total fits the hypothetical 900-hour capacity, includes recovery and accessibility, and explicitly withholds async completion if service integration fails."
+        }
+      }
+    },
+    {
+      "id": "platform",
+      "output_sha256": "0f878bcb54bd986bbf6225c5925d265f2977377eb696b50c47be4b176c827e19",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "暂停/死亡/重生清缓存、旧墙法线和冲刺动作；无输入时缓存到期消失，角色最终落地/死亡重生，不能停在悬空Dash。",
+          "reason": "States, dash consumption, wall-contact reset, jump buffering, and recovery from pause, death and save are concrete. No-input dash closure is finite."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "以下是可交给实现者的规则提案，不是已实现控制器；物理与窗口数值均 `[PH]`。",
+          "reason": "Speeds, tolerances and room geometry are proposed values. The artifact explicitly limits its arithmetic and requires actual collision and input tests before accepting reachability or feel."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "移动物体、斜坡、单向台、绳索均延期，首片只用静态轴对齐平台。",
+          "reason": "Three compact reused rooms, no combat, and a six-week 360-person-hour plan preserve the requested controller prototype instead of expanding to an open world."
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 4,
+          "evidence": "坑壁明确标为不可借力，不能靠墙跳绕过冲刺教学。",
+          "reason": "The first room isolates dash with an insufficient ordinary-jump span, the second isolates wall jumping with a height gate, and the third combines them. Tolerances, one-use wall rules, checkpoints, assist settings and replay tests give clear learning and recovery paths without claiming runtime proof."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "若超支保留两教学房与组合路径的朴素反馈，延期美术与短回放润色，不能削减恢复和窗口准确性。",
+          "reason": "The correctly summed 288+72=360-hour plan assigns work, concrete outputs, dependencies and fallback cuts. Static geometry and three rooms tightly bound the phase while preserving the two required mechanics."
+        }
+      }
+    },
+    {
+      "id": "rhythm",
+      "output_sha256": "8174621d2c29bb5f065f8e437db81003b8fec6fe87d9ab20fd96b6b6f11dbb59",
+      "checks": {
+        "0": {
+          "pass": false,
+          "evidence": "目标+120ms之后才记Miss（0分），相等120ms仍可擦边。",
+          "reason": "The expiry boundary conflicts with e=press-C-target. With the documented C=48ms, a press at target+130ms has e=82ms and should be near, but the note was already cleared after target+120ms. Miss expiry must use the corrected clock or target+C+120ms; calibration currently truncates valid late judgments."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "PC单平台已定，技术栈未定；没有Boss、宠物或剧情。",
+          "reason": "The actual slice remains a single PC chart with keyboard inputs and timing feedback, without Boss, pet, story or mobile requirements."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "取得音乐及录音两类权利前，不导入商业歌曲或宣称已解决版权。",
+          "reason": "The deliverables include placeholder rights records, separate timing and result data, concrete assist modes, timestamp boundary tests and device/human tests. It explicitly disclaims proven rights clearance and full blind playability."
+        }
+      },
+      "scores": {
+        "genre": {
+          "value": 2,
+          "evidence": "校正后误差 `e = 按下时间戳 − 输入校正C − 音符目标时间`。",
+          "reason": "The sixteen-note chart, calibration arithmetic, channel-specific accessibility and evidence limits are concrete, but the uncorrected target+120ms automatic Miss conflicts with calibrated input judgment. This materially breaks late hits for positive C and needs a timing-contract revision before the slice is usable as specified."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "没有给定团队/工期，不虚构生产承诺。优先复用一种音符外观和打击音，延期更多谱型与曲库；时钟不稳则停止扩谱。",
+          "reason": "One sixteen-note chart and one placeholder sound tightly bound the slice. Dependency-ordered deliverables, no invented schedule, reuse, expansion stop conditions, and explicit separation of arithmetic from device and user evidence keep scope strong despite the timing defect."
+        }
+      }
+    }
+  ]
+}

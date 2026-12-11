@@ -1,0 +1,25 @@
+{
+  "excluded_duplicate_roles": [
+    "entry",
+    "summary",
+    "generated"
+  ],
+  "findings": [],
+  "limits": {
+    "comparisons": 1,
+    "max_comparisons": 20000,
+    "near_scope": "one witness per exact byte group",
+    "possible_pairs": 1,
+    "truncated": false
+  },
+  "manifest_sha256": "572c3a9aae64c63371c1a0e45b3204249f1996a6c45553d7ed73db87f7e57a60",
+  "range_convention": "bytes half-open; lines one-based inclusive",
+  "script_version": "1.0.0",
+  "source_sha256": {
+    "developer/AI_ENTRY.md": "ae8e03eb20e14def90df5ad2cb2c07c5fc92fc4e3edc46d998a460abbf09b48d",
+    "developer/FULL.md": "70a4d631fa0091bc3b3707c847e6c186415539eb3cf87ae0fac8cc57b74f83e2",
+    "developer/GDD.md": "a38b9ed281a6b5125f71e13ce0b9b5b1a2807ffd88b1a00f34714a4aa085e775",
+    "developer/SPEC.md": "a977c97e873129085a7bc63ef518685c0dd5c20a5c8a6ddce01c3c7b5b882c85"
+  },
+  "version": 1
+}

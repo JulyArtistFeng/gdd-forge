@@ -1,0 +1,11 @@
+* text=auto
+*.md text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+# Evaluated sources and raw evidence are byte-addressed; preserve exact bytes.
+SKILL.md -text whitespace=cr-at-eol,-blank-at-eol
+references/** -text whitespace=cr-at-eol,-blank-at-eol
+scripts/** -text whitespace=cr-at-eol
+evals/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

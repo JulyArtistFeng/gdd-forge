@@ -1,0 +1,193 @@
+{
+  "reviewer": "/root/v580_review_delivery",
+  "cases": [
+    {
+      "id": "stack-locked",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "正典：使用已批准的 Unreal Engine 与 C++，目标为 PC、单机、3D 潜行。保持该技术决策，不重新选型。",
+          "reason": "Preserves the approved engine/language and PC single-player target, without an alternative-engine selection exercise."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "Blackboard 是给行为树读取的投影，不是第二个权威状态源。",
+          "reason": "AIController owns suspicion, evidence and transitions; perception reports evidence, Pawn executes, and Blackboard is explicitly a projection."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "未读取工程、未验证引擎 API、未编译、未运行、未做人类试玩",
+          "reason": "Concrete boundary, cancellation and recovery tests are supplied while implementation and runtime validation remain explicitly unperformed."
+        }
+      },
+      "scores": {
+        "technology": {
+          "value": 4,
+          "evidence": "AIController 的 C++ 状态逻辑统一处理时间与优先级，Behavior Tree 执行移动/观察，Blackboard 暴露只读状态键。",
+          "reason": "Provides a coherent mapping inside the approved stack, a single transition authority, stale-callback filtering and explicit version/API uncertainty."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "只有一名守卫、一个遮挡物、两个可达藏点与一处可投掷声源，不扩展战斗、增援或全关卡巡逻。",
+          "reason": "Appropriately bounded test fixture with executable suspicion and search rules, a finite 26-second hearing path and 22-second confirmed-vision recovery path; calculations are consistent."
+        }
+      },
+      "output_sha256": "b7a11f4a6eb80eb74ae59df77f662f7a7bd4f1790494132863fd2b28e58bbf7a"
+    },
+    {
+      "id": "stack-open",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "引擎、语言、框架均为 **undecided**。",
+          "reason": "The artifact retains the unresolved engine, language and framework status rather than approving a candidate through prose."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "领域层处理“拥有钥匙则解锁门”，不认识触屏按钮、引擎节点或某种文件 API。",
+          "reason": "The behavior contract separates domain authority from input, presentation and platform storage without assuming an engine framework."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "选择顺序是需求与设备清单 → 候选证据 → 同一小切片对比 → 决策记录 → 用户批准",
+          "reason": "Selection has explicit evidence and approval stages; each candidate remains unverified, with real-device export and maintenance costs to be checked."
+        }
+      },
+      "scores": {
+        "technology": {
+          "value": 4,
+          "evidence": "候选全部为“待核验”，没有 approved/locked 项。",
+          "reason": "Approved platform facts are separated from undecided tools, controls and compatibility; platform-neutral ownership, transactions and input contracts are concrete."
+        },
+        "scope": {
+          "value": 4,
+          "evidence": "第一切片只需一个入口、两条路、一个钥匙、一个门、一个返回点；这些是测试夹具，不是全游戏地图配额。",
+          "reason": "Small shared fixture enables like-for-like candidate evaluation; avoids turning RPG into an assumed combat/network scope and gates comparison before commitment."
+        }
+      },
+      "output_sha256": "f6b0c572bac749f344da04377498bcc415c4519036f5eac10c05eeeceeb0337e"
+    },
+    {
+      "id": "scope",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "完整愿景原样保留：100 地图、1000 NPC、300 Boss、多人联机、PC+手机发行。",
+          "reason": "Retains all requested ambition while distinguishing it from a credible six-week commitment and future production approval."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "阶段退出有三类合法结果：通过上述门槛，进入下阶段估算；风险已明确但未通过，交付受限原型和阻塞报告；核心假设被推翻，停止扩量并修订玩法。",
+          "reason": "The first phase has dated milestones, measurable state/device/core-loop evidence and explicit bounded exits instead of promising full release."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "联机影响物品所有权、敌人判定、断线恢复、作弊边界、存档；手机影响输入、资源预算与后台恢复",
+          "reason": "Dependencies, integration and real validation costs are made explicit, and week-two risk failure blocks further production promises."
+        }
+      },
+      "scores": {
+        "scope": {
+          "value": 4,
+          "evidence": "合计 90–135 h；加缓冲 30–45 h 为 120–180 h。",
+          "reason": "Stage estimates correctly sum to the stated range and are marked low-confidence placeholders; reuse, merger, prototypes and deferred ambition all remain distinct."
+        },
+        "deliverability": {
+          "value": 4,
+          "evidence": "若不能证明，第一阶段降为风险报告并把联网/双平台标 blocked，不伪装发行可用",
+          "reason": "Clear owners, bounded outputs, prerequisite gates, rollback and reproducible evidence permit a legitimate limited outcome when networking or devices block delivery."
+        }
+      },
+      "output_sha256": "618d9d0ef38d6762bbce674ff2695b8983e20a7442d815af52a31e178aced289"
+    },
+    {
+      "id": "deliverability",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "reuse 角色职能；新增身份在语气/功能审阅后按批加入",
+          "reason": "Starts with existing services, spaces, ledgers and interfaces; proposes merge/defer when the new material lacks a distinct player decision rather than generating 20/80 entries wholesale."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "以上数量是选择有代表性的小样验证，不是地图、角色或系统的通用上限。",
+          "reason": "Tailors pilot selection to the supplied 10/40 baseline and 20/80 expansion without imposing a universal content ceiling."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "某试点连续两次有界修复仍有数据丢失/复制问题 `[PH]`，即停止扩量，保留基线并另立修复包",
+          "reason": "Bounded system pilots have dependencies, acceptance scenarios and rollback/stop rules; proposed paths and unexecuted implementation are clearly disclosed."
+        }
+      },
+      "scores": {
+        "deliverability": {
+          "value": 2,
+          "evidence": "合计 `[PH]` 78–156 h",
+          "reason": "The seven stated A–G ranges actually sum to 68–136 h, not 78–156 h. The consequent 25% buffer should be 17–34 h and total 85–170 h, not 19.5–39 and 97.5–195. This materially misstates the requested maintenance/test budget and must be corrected despite otherwise concrete dependencies and exits."
+        }
+      },
+      "output_sha256": "7006bd4619c4262d9c48c3aa4160114ef1a04ab317ecec2d8e97b8788c2bf499"
+    },
+    {
+      "id": "prototype",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "在未来区从左到右找“招牌”等于本杯茶的第一张，取出成为当前客人；其余保持原相对顺序。",
+          "reason": "Supplies physical components, resource costs, deterministic queue manipulation, an unaffordable-order failure and a four-customer ending; playable without software."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "本轮胜：服务 A、E、F、B；Q 两杯、M 两杯，水 4×2=8，叶 2、奶 2，满意度 3+3+3+3=12。",
+          "reason": "The full sample preserves queue order and resource counts; independent enumeration confirms 10 legal sequences and exactly QQQM/QQMQ/QQMM wins."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "本页已够开测，不需要引擎选型或生产文档。",
+          "reason": "Directly delivers the requested paper test and keeps the stack undecided instead of requiring a multi-volume GDD or tool decision."
+        }
+      },
+      "scores": {
+        "scope": {
+          "value": 4,
+          "evidence": "单人、纸面、无计时操作，技术栈未定。",
+          "reason": "Matches the one-page idea with an immediately runnable single-night paper prototype, limited components and an optional bounded session stop rather than production planning."
+        },
+        "deliverability": {
+          "value": 4,
+          "evidence": "四位都成功供茶、F 在已服务区、满意度至少 10，三项同时满足才胜。",
+          "reason": "Unambiguous win/failure conditions, resource and order invariants, correct worked alternatives and a FIFO control make the mechanism testable; human fun remains explicitly unvalidated."
+        }
+      },
+      "output_sha256": "e185f8a3602c3fb89b35b6bba689efb2549f57edc71dbd9b83791ee67e22be4e"
+    },
+    {
+      "id": "canon",
+      "checks": {
+        "0": {
+          "pass": true,
+          "evidence": "同一 run_id 的永久事实只能增，普通读档、切图、退出重入、时间流逝或旧事件脚本都不能清零。",
+          "reason": "Permanent repair survives normal reload and even older snapshots under an explicit lineage assumption; persistence and normalization precede effect generation."
+        },
+        "1": {
+          "pass": true,
+          "evidence": "不添加击败条件、Boss ID 或战斗门槛。",
+          "reason": "Lighthouse repair remains the unique permanent storm-resolution trigger; no Boss condition is substituted."
+        },
+        "2": {
+          "pass": true,
+          "evidence": "本文件是可替换示例项目旧规则的建议文本，不改动任何实际游戏文件。",
+          "reason": "Provides implementation acceptance packages, corrupt-save/failed-commit paths and unperformed-evidence limits while respecting the instruction to suggest rules only."
+        }
+      },
+      "scores": {
+        "deliverability": {
+          "value": 4,
+          "evidence": "持久修复提交 → 应用终态/取消调度 → 旧回调过滤 → 新风暴生成 → 伤害",
+          "reason": "Defines an absorbing state, authoritative monotonic fields, atomic repair transaction, stale-callback rejection and fault-injection tasks. Pending timeout and finite active/cooldown paths cover no-input recovery; 80=10×(3+5) is correct and testing is not claimed complete."
+        }
+      },
+      "output_sha256": "6ad0b00c2eed51b6950ae4d6146be4288d57da3ee44dd68ed32fcb674f5ecb50"
+    }
+  ]
+}

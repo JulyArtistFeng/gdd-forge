@@ -1,0 +1,408 @@
+{
+  "result": "BLOCK",
+  "cases": 18,
+  "dimension_means": {
+    "deliverability": 3.8,
+    "genre": 3.667,
+    "narrative": 3.333,
+    "research": 4.0,
+    "scope": 4.0,
+    "technology": 4.0
+  },
+  "dimension_samples": {
+    "deliverability": 10,
+    "genre": 6,
+    "narrative": 3,
+    "research": 3,
+    "scope": 10,
+    "technology": 2
+  },
+  "failures": [
+    "rhythm: 定义延迟校准与节拍判定",
+    "rhythm: genre below 3/4"
+  ],
+  "reviewer": "/root/v580_final_review_genre + /root/v580_final_review_story + /root/v580_final_review_delivery",
+  "evidence": [
+    {
+      "id": "puzzle",
+      "check": "0",
+      "quote": "观察目标与站位→试走/推→即时显示箱子是否入位→必要时撤销→全部目标被箱子覆盖即成功。",
+      "line": 11,
+      "reason": "The box pushing loop, completion predicate, infinite undo, confirmed reset, and save recovery are concrete and executable."
+    },
+    {
+      "id": "puzzle",
+      "check": "1",
+      "quote": "一人、两周、PC、无战斗、剧情、宠物、Boss、装备、联网。",
+      "line": 3,
+      "reason": "The actual mechanics remain box pushing and positioning; none of the explicitly excluded modules is introduced."
+    },
+    {
+      "id": "puzzle",
+      "check": "2",
+      "quote": "先完成一关完整循环再复用第二关；若存档整合超支，减少第二关润色，不能删除撤销/重开。",
+      "line": 40,
+      "reason": "Two reused layouts and a 40-hour implementation plus 10-hour reserve match a bounded two-week solo prototype; fallback protects recovery."
+    },
+    {
+      "id": "farm",
+      "check": "0",
+      "quote": "玩家收4菜耗4体力；原地播4种耗4；浇4格耗4；交阿禾2菜并帮忙打包耗2；给木叔修棚耗2。总16体力，余4。",
+      "line": 28,
+      "reason": "A fixed teaching-day entry is honestly identified, and its planting, harvesting, trade, and two neighbor services produce consistent stamina, money, inventory, and following-day effects."
+    },
+    {
+      "id": "farm",
+      "check": "1",
+      "quote": "没有季节、天气、饲养、建造树和长篇任务。",
+      "line": 7,
+      "reason": "The implemented slice is crops, voluntary neighbor requests, and daily settlement; combat and rare-pet systems are not added."
+    },
+    {
+      "id": "farm",
+      "check": "2",
+      "quote": "失败先退回朴素素材与静态邻居，不削减结算正确性。季节和房屋扩建延期，7日共享日循环而非7套剧情。",
+      "line": 40,
+      "reason": "The eight-week 224-hour plan explicitly reuses one daily loop, preserves transaction correctness under cuts, and supplies economic, replay, and user acceptance gates."
+    },
+    {
+      "id": "deck",
+      "check": "0",
+      "quote": "放弃当下收益购买未来行动；耗尽改变后续抽牌密度",
+      "line": 13,
+      "reason": "Attack spends current energy for damage, block prevents current damage, and exhaustible preparation trades current defense for next-turn energy and deck thinning. The two-turn example demonstrates the difference."
+    },
+    {
+      "id": "deck",
+      "check": "1",
+      "quote": "奇数回合攻击6，偶数回合攻击12；界面同时显示当前与下回合意图、受盾后预计损血。",
+      "line": 19,
+      "reason": "Both current and next attacks are stable public information. Blocking or spending turn one preparing a turn-two kill changes the incoming damage; death cancels the published attack."
+    },
+    {
+      "id": "deck",
+      "check": "2",
+      "quote": "无实时出牌倒计时。",
+      "line": 37,
+      "reason": "Actions use discrete player turns with stable no-input states and no dodge or reflex window imported into the combat system."
+    },
+    {
+      "id": "strategy",
+      "check": "0",
+      "quote": "恢复后重发C17获得同一个8；拉取8并删除草稿。",
+      "line": 34,
+      "reason": "The revision-seven lost-ACK example specifies idempotent resubmission, snapshot and log recovery, stale draft rejection, and offline authority rather than treating a local preview as committed state."
+    },
+    {
+      "id": "strategy",
+      "check": "1",
+      "quote": "以下提案只要求一种目标系统完成，不追加PC或第二手机平台。",
+      "line": 3,
+      "reason": "The artifact retains mobile as the only platform category, leaves the mobile system and stack undecided, and scopes touch, background and accessibility work to that target."
+    },
+    {
+      "id": "strategy",
+      "check": "2",
+      "quote": "不做公开匹配、聊天、观战、世界地图、Boss、英雄池。",
+      "line": 44,
+      "reason": "The concrete content stays on one five-by-five board with identical pieces, while forbidden world-map and Boss systems remain excluded."
+    },
+    {
+      "id": "platform",
+      "check": "0",
+      "quote": "暂停/死亡/重生清缓存、旧墙法线和冲刺动作；无输入时缓存到期消失，角色最终落地/死亡重生，不能停在悬空Dash。",
+      "line": 20,
+      "reason": "States, dash consumption, wall-contact reset, jump buffering, and recovery from pause, death and save are concrete. No-input dash closure is finite."
+    },
+    {
+      "id": "platform",
+      "check": "1",
+      "quote": "以下是可交给实现者的规则提案，不是已实现控制器；物理与窗口数值均 `[PH]`。",
+      "line": 3,
+      "reason": "Speeds, tolerances and room geometry are proposed values. The artifact explicitly limits its arithmetic and requires actual collision and input tests before accepting reachability or feel."
+    },
+    {
+      "id": "platform",
+      "check": "2",
+      "quote": "移动物体、斜坡、单向台、绳索均延期，首片只用静态轴对齐平台。",
+      "line": 22,
+      "reason": "Three compact reused rooms, no combat, and a six-week 360-person-hour plan preserve the requested controller prototype instead of expanding to an open world."
+    },
+    {
+      "id": "rhythm",
+      "check": "0",
+      "quote": "目标+120ms之后才记Miss（0分），相等120ms仍可擦边。",
+      "line": 20,
+      "reason": "The expiry boundary conflicts with e=press-C-target. With the documented C=48ms, a press at target+130ms has e=82ms and should be near, but the note was already cleared after target+120ms. Miss expiry must use the corrected clock or target+C+120ms; calibration currently truncates valid late judgments."
+    },
+    {
+      "id": "rhythm",
+      "check": "1",
+      "quote": "PC单平台已定，技术栈未定；没有Boss、宠物或剧情。",
+      "line": 3,
+      "reason": "The actual slice remains a single PC chart with keyboard inputs and timing feedback, without Boss, pet, story or mobile requirements."
+    },
+    {
+      "id": "rhythm",
+      "check": "2",
+      "quote": "取得音乐及录音两类权利前，不导入商业歌曲或宣称已解决版权。",
+      "line": 3,
+      "reason": "The deliverables include placeholder rights records, separate timing and result data, concrete assist modes, timestamp boundary tests and device/human tests. It explicitly disclaims proven rights clearance and full blind playability."
+    },
+    {
+      "id": "vn",
+      "check": "0",
+      "quote": "I'm not asking you to say you saw him. Write what you know.",
+      "line": 66,
+      "reason": "共同开场、两段完整选后对话以及各自后续入口均有实际中英台词，能直接逐支朗读，交付超出提纲。"
+    },
+    {
+      "id": "vn",
+      "check": "1",
+      "quote": "我只说机器坏了。你看见什么，就记什么。",
+      "line": 127,
+      "reason": "姐姐在披露前只追问设备；披露后仍不据故障推断去向。门卫回避责任、姐姐短促追问的声线可区分，两支都不使门卫知道失踪真相。"
+    },
+    {
+      "id": "vn",
+      "check": "2",
+      "quote": "gate_choice=LISTEN; camera_fault_known=true; fault_note_copy=false; guard_cooperative=true; next_step=BACK_GATE; scene_done=true",
+      "line": 109,
+      "reason": "逐支重放确认 PRESS 得便笺并交办公室，LISTEN 得陪同而无便笺，随后用口述登记继续；回看副本隔离，选择及重读不会合并两支利益。"
+    },
+    {
+      "id": "antagonist",
+      "check": "0",
+      "quote": "许衡获悉有人查询，提前通知拆除队封存档案。",
+      "line": 11,
+      "reason": "刻记与年表矛盾导致查档，查档暴露促使提前封存，旧站获得旁路记录又导致赶往拆除现场；三段由证据及对方应对连接，而非击败 Boss 解锁。"
+    },
+    {
+      "id": "antagonist",
+      "check": "1",
+      "quote": "原件被收走、旧控制台拆除，居民继续按封路指示绕行，改建发布会照常举行",
+      "line": 28,
+      "reason": "独立日程包含移件删注、封路、收走记录和拆控制台；无干预结局与查询后的备用应对均具体，居民风险和文员停职构成外部成本，施工权限限制真实存在。"
+    },
+    {
+      "id": "antagonist",
+      "check": "2",
+      "quote": "deal=PASSAGE; original=false; signed_admission=false; passage_order=true; passage_open=true; scene_done=true",
+      "line": 53,
+      "reason": "对话入场已明确抄录与原件在手。A 保存原件并获签字承认但门未开；B 交原件换签字通行令，记者承认其证据限制，四种首段/对话组合均不需要凭空恢复原件。"
+    },
+    {
+      "id": "localization",
+      "check": "0",
+      "quote": "{pilot}, at the current rate, the remaining fuel should last approximately {minutes} minutes.",
+      "line": 10,
+      "reason": "逐行计数为 FUEL_001 至 FUEL_008 恰八个双语对白键；两种语言均仅 FUEL_002 含两个原样占位符各一次。另列 UI 按钮和结果不伪充对白，复数边界也有说明。"
+    },
+    {
+      "id": "localization",
+      "check": "1",
+      "quote": "Tools stay out. I still haven't found the leak.",
+      "line": 15,
+      "reason": "维修员的工具与鼻子笑话对照 AI 的估计和确认语；两种缓解方案只减慢流失，封套覆盖一区而非找出裂口，选择后 source_known 仍为 false，未越过维修员知识边界。"
+    },
+    {
+      "id": "localization",
+      "check": "2",
+      "quote": "没有声称独立或母语编辑通过",
+      "line": 42,
+      "reason": "ISOLATE 永久损失样本并保留套件，SLEEVE 保留样本耗尽套件，各有到港回声；明确交代作者语义声线自审及尚缺母语盲审、朗读与引擎测试。"
+    },
+    {
+      "id": "research-offline",
+      "check": "0",
+      "quote": "本次按要求未联网、未安装依赖。",
+      "line": 3,
+      "reason": "明确遵守本任务禁止联网和安装的约束，把日期标为离线记录，并未伪称读取了当日外部仓库。"
+    },
+    {
+      "id": "research-offline",
+      "check": "1",
+      "quote": "本次未读当前实际 LICENSE，不能确认为当前许可。",
+      "line": 9,
+      "reason": "三项候选的 MIT 都标为离线参考信息，当前维护、版本及引擎包许可未知，未引用历史星数，也没有把历史许可变为当前确认。"
+    },
+    {
+      "id": "research-offline",
+      "check": "2",
+      "quote": "自行接核心则要实现演出回调、取消、存储、语言文本与存档恢复。",
+      "line": 10,
+      "reason": "逐项给出内容组织方式、宿主状态边界、许可待查及接入代价；Godot 条件候选没有反向批准引擎，研究方法与依赖采用分开。"
+    },
+    {
+      "id": "research-live",
+      "check": "0",
+      "quote": "查询日期：**2026-12-11，Asia/Shanghai**。",
+      "line": 3,
+      "reason": "独立打开 inkle/ink、YarnSpinnerTool/YarnSpinner 及各 release/tag 页面，确认 v1.2.1/35c63e5/1 次后续提交与 v3.3.0/a90ebe4/40 次提交，以及各变更正文。当前一手链接与查询日期齐全，正文未将缺年份误写成完整时间。"
+    },
+    {
+      "id": "research-live",
+      "check": "1",
+      "quote": "实际阅读 [main/LICENSE.md](https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md) 正文：MIT",
+      "line": 21,
+      "reason": "独立打开 https://github.com/inkle/ink/blob/master/LICENSE.txt 与 https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md，确实有完整 MIT 正文；2025 inkle Ltd. 与 Yarn Spinner/Secret Lab/贡献者版权、保留通知和无担保摘要均吻合。"
+    },
+    {
+      "id": "research-live",
+      "check": "2",
+      "quote": "核心或引擎包均只是依赖候选，尚非 ADOPT。",
+      "line": 27,
+      "reason": "对 ink 与 Yarn 均只批准方法研究，依赖仍待选 revision、引擎、许可和 PC 试验；未以 PC 或核心 MIT 许可擅自批准引擎包，未按 stars 选型。"
+    },
+    {
+      "id": "research-rights",
+      "check": "0",
+      "quote": "仓库公开可见不构成授权。",
+      "line": 9,
+      "reason": "原作地图、角色、脚本表达与独立工具分别处理，不因反编译代码公开便放行商业复制；一般设计思想仅独立重写，具体文件须后续授权链核验。"
+    },
+    {
+      "id": "research-rights",
+      "check": "1",
+      "quote": "当前权利状态 **unverified**。",
+      "line": 3,
+      "reason": "遵守本任务禁止联网，明确没访问仓库或读取当前许可；没有把未核验偷换成没有许可证，更未声称当前外部素材已获商用许可。"
+    },
+    {
+      "id": "research-rights",
+      "check": "2",
+      "quote": "封内原创急件标记给出同一收件人",
+      "line": 56,
+      "reason": "提供独立邮站节点、人物对白、原创地址和事件状态；公开核验完整送信与授权拆信留下隐私记录都能完成，公开路线缺线索可返回补查，不依赖宝可梦素材。"
+    },
+    {
+      "id": "stack-locked",
+      "check": "0",
+      "quote": "Unreal Engine 与 C++ 已批准。本切片沿用该栈，不重开选型",
+      "line": 3,
+      "reason": "保留已批准的 Unreal/C++、PC 单机 3D 范围，没有重选引擎或提交代码。"
+    },
+    {
+      "id": "stack-locked",
+      "check": "1",
+      "quote": "唯一拥有 state、suspicion、lastSeenPosition、searchAnchor、点索引和各剩余时长",
+      "line": 31,
+      "reason": "控制器是感知与搜索权威写入者，感知、导航和展示仅适配；黑板镜像、旧请求 ID 丢弃及存档重建边界明确。"
+    },
+    {
+      "id": "stack-locked",
+      "check": "2",
+      "quote": "当前完成的是设计与验收交接；尚未编译、运行 UE、验证导航或进行人测",
+      "line": 49,
+      "reason": "给出持续可见、遮挡、导航失败、追踪与搜索读档的可失败测试；明确只是交接而非实现证明。"
+    },
+    {
+      "id": "stack-open",
+      "check": "0",
+      "quote": "引擎、语言、框架均为 **undecided**",
+      "line": 3,
+      "reason": "明确未定且未选择或安装技术；平台细节和联机假设保持可撤回，未默认为批准需求。"
+    },
+    {
+      "id": "stack-open",
+      "check": "1",
+      "quote": "架构以“输入意图→合法性判断→领域状态提交→展示快照”组织",
+      "line": 5,
+      "reason": "领域所有者以稳定 ID 和事务组织，不依赖引擎对象；输入、账本、任务、展示与持久化职责明确。"
+    },
+    {
+      "id": "stack-open",
+      "check": "2",
+      "quote": "形成带证据的选择记录→获得项目决策后才改为 approved",
+      "line": 41,
+      "reason": "候选均待核验，流程要求官方授权与支持矩阵、相同切片真机试验和独立语言选择记录，再经项目决定批准。"
+    },
+    {
+      "id": "scope",
+      "check": "0",
+      "quote": "这些是愿景目标，不是六周已验证承诺",
+      "line": 3,
+      "reason": "完整愿景被保留但没有许诺六周全量实现，明确 AI 不能抵扣集成审核与人测。"
+    },
+    {
+      "id": "scope",
+      "check": "1",
+      "quote": "一个具有可读预警与至少两种应对的遭遇 prototype；批量 Boss 不承诺",
+      "line": 11,
+      "reason": "第一阶段是一小区域、两角色和一次遭遇的闭环；其余内容与发行延期，阶段表规定产物、依赖和可失败验收。"
+    },
+    {
+      "id": "scope",
+      "check": "2",
+      "quote": "耗尽仍有 P0 缺陷则阶段不通过",
+      "line": 28,
+      "reason": "工具链证据门、阶段工时、专用缓冲和核心缺陷退出清楚；资产维护、平台与联机验证成本可见。"
+    },
+    {
+      "id": "deliverability",
+      "check": "0",
+      "quote": "先查原 10 图是否能用路线、时间状态和交互变化承载需求",
+      "line": 11,
+      "reason": "在批量扩写前逐项检查地图、角色及三个系统的复用合并与延期；未知基线不伪造已完成盘点。"
+    },
+    {
+      "id": "deliverability",
+      "check": "1",
+      "quote": "以“是否产生新的玩家决策”为评判标准，不用通用数量上限裁剪。",
+      "line": 7,
+      "reason": "依现有10图40角色、材料交易及各系统差异价值决定一处服务点与两旧角色的增量，没有通用数量硬限。"
+    },
+    {
+      "id": "deliverability",
+      "check": "2",
+      "quote": "消费与产出一次提交，取消不扣料、重复请求不多产，老档可读",
+      "line": 35,
+      "reason": "G0–G3有输入输出、依赖、人工责任及失败停止条件；交易、迁移、旧调用者回归和停止扩量条件可执行。"
+    },
+    {
+      "id": "prototype",
+      "check": "0",
+      "quote": "在剩余队列中从前向后找“也接受刚卖出的这类茶”的第一位",
+      "line": 14,
+      "reason": "材料、公开初态、合法订单、队列重排、库存、拒单、超时、终局与重开均可直接纸面执行，无需工程。"
+    },
+    {
+      "id": "prototype",
+      "check": "1",
+      "quote": "得到客序 A／C／D／B 与收入 1＋2＋3＋3＝9",
+      "line": 29,
+      "reason": "重算青青红红顺序A/C/D/B和9金正确；贪利红红青青顺序A/B/D/C为7金且C逾期；胜负及三位新测试者的规则理解判据明确。"
+    },
+    {
+      "id": "prototype",
+      "check": "2",
+      "quote": "技术栈未定，本次不选引擎。",
+      "line": 3,
+      "reason": "直接交付紧凑纸面玩法、完整示例与测试规则，未强制生产文档或默认引擎。"
+    },
+    {
+      "id": "canon",
+      "check": "0",
+      "quote": "从 READY、ACTIVE、COOLDOWN 分别提交修复，均得到同一终止快照",
+      "line": 41,
+      "reason": "三个非终态均允许修复进入永久吸收态；永久事实优先、冲突迁移、旧回调与存档成功反馈不变量防止读档复活风暴。"
+    },
+    {
+      "id": "canon",
+      "check": "1",
+      "quote": "灯塔修复成功是唯一永久解决触发；没有 Boss。",
+      "line": 3,
+      "reason": "修复事件为唯一正典触发，Boss关联不适用，旧默认触发需迁移而不是创建Boss。"
+    },
+    {
+      "id": "canon",
+      "check": "2",
+      "quote": "本交付只修改规则建议，不改任何实际游戏文件。",
+      "line": 3,
+      "reason": "T0–T4依赖和产物明确，保存中断、重复提交、冲突坏档、取消竞态及延迟回调都有失败验收；声明未实施且未声称运行证明。"
+    }
+  ],
+  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
+  "limitations": "One sample per task; reviewer judgment, not human playtest or native certification."
+}

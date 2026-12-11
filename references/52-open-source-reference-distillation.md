@@ -50,3 +50,4 @@ PStack is a workflow/skills collection, not a runtime test framework. The projec
 4. A decompilation project without an explicit license is `STUDY_ONLY`; do not extract ROM assets or code for redistribution.
 5. Do not install multiple dialogue frameworks just because they are popular. Select one only after checking compatibility with the user's chosen engine/framework version, localization, save/load, authoring workflow and declared target platforms.
 6. Re-audit license, maintenance and compatibility before release. The snapshot is not a legal opinion.
+

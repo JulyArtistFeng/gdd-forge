@@ -139,3 +139,4 @@ For a large project or scope-changing request, produce:
 - scope-change record and validation report.
 
 For a small request, use a lightweight version and avoid unnecessary bureaucracy.
+

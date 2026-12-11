@@ -1,0 +1,35 @@
+{
+  "edits": [
+    {
+      "byte_end": 943,
+      "byte_start": 651,
+      "finding_id": "exact_duplicate-915351cd78666c3f5b1a",
+      "path": "developer/GDD.md",
+      "remove_sha256": "1e509b8f29f03bb070767e6f3baaaaf17187191f864f3cff09fc17d5536e6097",
+      "retained_witness": {
+        "byte_end": 650,
+        "byte_start": 358,
+        "line_end": 9,
+        "line_start": 9,
+        "path": "developer/GDD.md",
+        "protected": [],
+        "section": "## 场景制作",
+        "section_index": 3,
+        "sha256": "1e509b8f29f03bb070767e6f3baaaaf17187191f864f3cff09fc17d5536e6097",
+        "text": "茶铺的环境叙事围绕夜间街市展开，摊位的灯影、来客的停留与收摊后的空桌共同表现经营者的生活。场景制作以现有街道和茶具为基础，人物关系通过顾客再次来访时的细微动作呈现，避免仅靠装饰数量表达繁忙程度。"
+      }
+    }
+  ],
+  "manifest_sha256": "572c3a9aae64c63371c1a0e45b3204249f1996a6c45553d7ed73db87f7e57a60",
+  "script_version": "1.0.0",
+  "selected_ids": [
+    "exact_duplicate-915351cd78666c3f5b1a"
+  ],
+  "source_sha256": {
+    "developer/AI_ENTRY.md": "509305097a69a4b0afa1144453c14b861484b6f7659e9b4a3c1857f72b2b9e48",
+    "developer/FULL.md": "f58ba7993d320c328718d47c8fe0c255dacae3354b2f95cbe83d793e113c1a6f",
+    "developer/GDD.md": "2085b157b6f83866295ed143b58b5c4de59fe930d6214ad7c2db2a0c6691eb6c",
+    "developer/SPEC.md": "a977c97e873129085a7bc63ef518685c0dd5c20a5c8a6ddce01c3c7b5b882c85"
+  },
+  "version": 1
+}
