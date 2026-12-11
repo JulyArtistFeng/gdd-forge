@@ -38,6 +38,8 @@ Paths are relative to the selected root, output parents must exist, and outputs 
 
 Python 3.12+ is supported. Auditors and the eval runner use the standard library. Install the development dependency to validate the published JSON Schemas:
 
+Use UTF-8 Python I/O when running the evidence scorer on Windows (`$env:PYTHONUTF8="1"` in PowerShell). CI sets this explicitly so Chinese quotations can be written to its logs without a locale-dependent encoding failure.
+
 ```bash
 python -m pip install -r requirements-dev.txt
 python scripts/repo_audit.py

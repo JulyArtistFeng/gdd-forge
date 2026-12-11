@@ -12,7 +12,10 @@
 
 ### Local validation
 - Three independent cleanup-task artifacts pass; final-tool scan replays and29 focused tests (28pass/1host skip).
-- Full test suite124run:113pass/11skip; schema dependency and host symlink limits are explicit. The18-case composite regression passes54checks; earlier failed18-case runs remain unchanged. CI has not run for this unpublished revision.
+- At the local checkpoint, full suite124run:113pass/11skip; schema dependency and host symlink limits are explicit. The18-case composite regression passes54checks; earlier failed18-case runs remain unchanged. See publication checks for subsequent remote validation.
+
+### Publication checks
+- Initial GitHub CI passed both Linux jobs and all Windows tests/audits, then Windows scoring logs failed under a legacy console encoding. Set Python UTF-8 I/O explicitly in the workflow; no evaluated source or stored judgments changed.
 
 ### Boundary
 - v5.7.0 had general concision/single-source principles and task-specific manual cleanup, without this dedicated reusable tool/workflow. Similarity alone does not establish redundancy or authorize deleting current rules.
